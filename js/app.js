@@ -417,6 +417,19 @@ function syncTiles() {
 }
 $("#start").onclick = () => startRound(false)
 $("#review").onclick = () => startRound(true)
+// Tema claro ou escuro, salvo no navegador.
+function paintTheme() {
+  $("#theme").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === document.documentElement.dataset.theme))
+}
+$("#theme").querySelectorAll("button").forEach(
+  (b) =>
+    (b.onclick = () => {
+      document.documentElement.dataset.theme = b.dataset.t
+      localStorage.setItem("pqs-tema", b.dataset.t)
+      paintTheme()
+    })
+)
+paintTheme()
 window.addEventListener("hashchange", route)
 updatePool()
 route()

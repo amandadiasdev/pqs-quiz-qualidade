@@ -5,6 +5,10 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Quiz de PQS: Qualidade, SQuaRE, MPS.BR e CMMI</title>
+    <script>
+      // Aplica o tema salvo (ou o do sistema) antes de desenhar a página.
+      document.documentElement.dataset.theme = localStorage.getItem("pqs-tema") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")
+    </script>
     <style>
       :root {
         --ink: #1f2433;
@@ -23,6 +27,30 @@
         --sky-bg: #dbe9ff;
         --leaf: #2e9e4f;
         --leaf-bg: #dcf5e3;
+        --card: #fff;
+        --on: #1f2433;
+        --ok-fill: #8ddba6;
+        --no-fill: #ffa294;
+        --trap-fill: #ffb8ab;
+        --rule: #d8d4c8;
+        color-scheme: light;
+      }
+      /* Tema escuro: papel escuro, tinta clara, mesmas cores de destaque. Texto sobre cor forte usa --on, sempre escuro. */
+      :root[data-theme="dark"] {
+        --ink: #ece8dc;
+        --muted: #a9adb8;
+        --paper: #14161f;
+        --line: #d9d4c6;
+        --card: #1e2130;
+        --coral-bg: #42251f;
+        --sun-bg: #3b3218;
+        --teal-bg: #133430;
+        --grape-bg: #2b2342;
+        --sky-bg: #1b2a45;
+        --leaf-bg: #183424;
+        --trap-fill: #5c2a24;
+        --rule: #3a3e4c;
+        color-scheme: dark;
       }
       * {
         box-sizing: border-box;
@@ -50,7 +78,7 @@
         border: 2px solid var(--line);
         border-radius: 14px;
         padding: 22px 24px;
-        background: #fff;
+        background: var(--card);
         box-shadow: 6px 6px 0 var(--teal);
         margin-bottom: 28px;
       }
@@ -80,7 +108,7 @@
         border: 2px solid var(--line);
         border-radius: 12px;
         padding: 16px 18px;
-        background: #fff;
+        background: var(--card);
         margin: 14px 0;
       }
       .card.sun {
@@ -96,7 +124,7 @@
         border-radius: 6px;
         padding: 2px 10px;
         margin: 0 6px 8px 0;
-        background: #fff;
+        background: var(--card);
       }
       .t-qual {
         --c: var(--sky);
@@ -143,7 +171,7 @@
         border-radius: 10px;
         padding: 8px 18px;
         background: var(--sun);
-        color: var(--ink);
+        color: var(--on);
         cursor: pointer;
         box-shadow: 4px 4px 0 var(--line);
       }
@@ -152,13 +180,16 @@
         box-shadow: 2px 2px 0 var(--line);
       }
       .btn.alt {
-        background: #fff;
+        background: var(--card);
+        color: var(--ink);
       }
       .btn.leaf {
         background: var(--leaf-bg);
+        color: var(--ink);
       }
       .btn.coral {
         background: var(--coral-bg);
+        color: var(--ink);
       }
       .btn:disabled {
         opacity: 0.5;
@@ -168,7 +199,7 @@
       .ex {
         border: 3px solid var(--line);
         border-radius: 14px;
-        background: #fff;
+        background: var(--card);
         margin: 26px 0;
         overflow: hidden;
         box-shadow: 8px 8px 0 var(--c, var(--line));
@@ -197,7 +228,7 @@
         border: 2px solid var(--line);
         border-radius: 10px;
         padding: 10px 14px;
-        background: #fff;
+        background: var(--card);
         color: var(--ink);
         cursor: pointer;
         display: flex;
@@ -225,9 +256,6 @@
       .opt.right span:nth-child(2) {
         font-weight: 700;
       }
-      .opt.wrong span:nth-child(2) {
-        text-decoration: line-through 3px var(--coral);
-      }
       /* Etiqueta na própria alternativa: qual é a certa e qual você marcou. */
       .opt .mk {
         margin-left: auto;
@@ -237,15 +265,16 @@
         font-weight: 800;
         text-transform: uppercase;
         letter-spacing: 0.04em;
+        color: var(--on);
         border: 2px solid var(--line);
         border-radius: 6px;
         padding: 1px 8px;
       }
       .opt.right .mk {
-        background: #8ddba6;
+        background: var(--ok-fill);
       }
       .opt.wrong .mk {
-        background: #ffa294;
+        background: var(--no-fill);
       }
       /* Veredito: bloco cheio de cor, letra grande. Explicação: cartão branco com etiqueta amarela. */
       .verdict {
@@ -256,20 +285,20 @@
         flex-direction: column;
         justify-content: center;
         gap: 2px;
-        color: var(--ink);
+        color: var(--on);
       }
       .verdict.ok {
-        background: #8ddba6;
+        background: var(--ok-fill);
       }
       .verdict.no {
-        background: #ffa294;
+        background: var(--no-fill);
       }
       .verdict strong {
         font-size: 1.6rem;
         line-height: 1.2;
       }
       .fbwhy {
-        background: #fff;
+        background: var(--card);
         border: 2px solid var(--line);
         border-radius: 10px;
         box-shadow: 5px 5px 0 var(--sun);
@@ -278,6 +307,7 @@
       .fbwhy .lbl {
         display: inline-block;
         background: var(--sun);
+        color: var(--on);
         border: 2px solid var(--line);
         border-radius: 6px;
         padding: 0 10px;
@@ -341,7 +371,7 @@
         height: 18px;
         border: 2px solid var(--line);
         border-radius: 6px;
-        background: #fff;
+        background: var(--card);
         overflow: hidden;
       }
       .meter > span {
@@ -417,6 +447,7 @@
         border: 2px solid var(--line);
         border-radius: 50%;
         background: var(--sun);
+        color: var(--on);
         font-size: 0.95rem;
       }
       .tiles {
@@ -431,7 +462,7 @@
         border: 2px solid var(--line);
         border-radius: 12px;
         padding: 12px 14px;
-        background: #fff;
+        background: var(--card);
         color: var(--ink);
         cursor: pointer;
         display: flex;
@@ -473,7 +504,7 @@
         box-shadow: 5px 5px 0 var(--c, var(--line));
       }
       .tile[aria-pressed="true"] .ct {
-        background: #fff;
+        background: var(--card);
       }
       .tile.num {
         align-items: center;
@@ -500,10 +531,11 @@
         height: 14px;
         border: 2px solid var(--line);
         border-radius: 4px;
-        background: #fff;
+        background: var(--card);
       }
       .tag.again {
-        background: #ffa294;
+        color: var(--on);
+        background: var(--no-fill);
       }
       .track i.c {
         background: var(--leaf);
@@ -585,7 +617,7 @@
         background: var(--cb);
       }
       .pick .tile[aria-pressed="false"] {
-        background: #fff;
+        background: var(--card);
       }
       .pick .tile .lb {
         font-size: 1.15rem;
@@ -631,10 +663,12 @@
       }
       .seg .tile[aria-pressed="true"] {
         background: var(--sun);
+        color: var(--on);
         box-shadow: none;
       }
-      .seg .tile[aria-pressed="true"] .ds {
-        color: var(--ink);
+      .seg .tile[aria-pressed="true"] .ds,
+      .seg .tile[aria-pressed="true"] .lb {
+        color: var(--on);
       }
       .panel .btn.big {
         margin-top: 26px;
@@ -657,14 +691,39 @@
         font-weight: 800;
         color: var(--ink);
         text-decoration: none;
-        background: #fff;
+        background: var(--card);
       }
       .tabs a:hover {
         background: var(--paper);
       }
       .tabs a[aria-current="page"] {
         background: var(--sun);
+        color: var(--on);
         box-shadow: 4px 4px 0 var(--line);
+      }
+      /* Seletor de tema: duas opções lado a lado, a escolhida em amarelo. */
+      .theme {
+        display: inline-flex;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+      }
+      .theme button {
+        font: inherit;
+        font-weight: 800;
+        font-size: 0.9rem;
+        border: 0;
+        padding: 8px 12px;
+        background: var(--card);
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .theme button + button {
+        border-left: 2px solid var(--line);
+      }
+      .theme button[aria-pressed="true"] {
+        background: var(--sun);
+        color: var(--on);
       }
       .view .card:first-child {
         margin-top: 0;
@@ -695,7 +754,7 @@
         text-align: left;
         border: 2px solid var(--line);
         border-radius: 10px;
-        background: #fff;
+        background: var(--card);
         color: var(--ink);
         cursor: pointer;
       }
@@ -734,7 +793,7 @@
         border-radius: 50%;
         font-size: 0.8rem;
         font-weight: 800;
-        background: #fff;
+        background: var(--card);
       }
       .toc .secs button:hover {
         background: var(--paper);
@@ -789,7 +848,7 @@
         border: 2px solid var(--line);
         border-radius: 10px;
         padding: 12px 16px;
-        background: var(--cb, #fff);
+        background: var(--cb, var(--card));
         margin: 12px 0;
       }
       .grid2 .box {
@@ -818,10 +877,10 @@
         padding: 3px 12px;
         font-weight: 700;
         font-size: 0.92rem;
-        background: var(--cb, #fff);
+        background: var(--cb, var(--card));
       }
       .box .chip {
-        background: #fff;
+        background: var(--card);
       }
       .mn {
         border: 3px dashed var(--line);
@@ -844,14 +903,14 @@
         border: 3px solid var(--line);
         border-radius: 10px;
         padding: 12px 16px;
-        background: #ffb8ab;
+        background: var(--trap-fill);
         box-shadow: 5px 5px 0 var(--coral);
         margin: 16px 0;
       }
       .trap > b {
         display: inline-block;
         background: var(--coral);
-        color: var(--ink);
+        color: var(--on);
         border: 2px solid var(--line);
         border-radius: 6px;
         padding: 0 10px;
@@ -884,7 +943,7 @@
         vertical-align: top;
       }
       .tbl tr + tr td {
-        border-top: 1px solid #d8d4c8;
+        border-top: 1px solid var(--rule);
       }
       .tbl td:first-child {
         font-weight: 700;
@@ -903,7 +962,7 @@
         border: 2px solid var(--line);
         border-radius: 10px;
         padding: 8px 12px;
-        background: #fff;
+        background: var(--card);
         margin-left: calc((var(--h) - 1) * 14px);
       }
       .rung .lv {
@@ -950,7 +1009,7 @@
       }
       .funnel span:nth-child(4) {
         width: 52%;
-        background: #fff;
+        background: var(--card);
       }
       /* página de desempenho */
       .dgrid {
@@ -1000,7 +1059,7 @@
         border-radius: 10px;
         padding: 10px 14px;
         margin: 10px 0;
-        background: var(--cb, #fff);
+        background: var(--cb, var(--card));
       }
       .tr p {
         margin: 0;
@@ -1026,7 +1085,7 @@
         border: 2px solid var(--line);
         border-radius: 10px;
         padding: 12px 14px;
-        background: #fff;
+        background: var(--card);
       }
       .mq .item p {
         margin: 6px 0 0;
@@ -1125,7 +1184,7 @@
         z-index: 50;
         max-width: min(340px, calc(100vw - 16px));
         background: var(--ink);
-        color: #fffdf7;
+        color: var(--paper);
         border: 2px solid var(--line);
         border-radius: 8px;
         box-shadow: 4px 4px 0 var(--sun);
@@ -1144,6 +1203,10 @@
           <a href="#quiz" data-v="quiz">Quiz</a>
           <a href="#conteudo" data-v="conteudo">Conteúdo</a>
           <a href="#desempenho" data-v="desempenho">Desempenho</a>
+          <span class="theme" id="theme" role="group" aria-label="Tema">
+            <button type="button" data-t="light">☀ Claro</button>
+            <button type="button" data-t="dark">☾ Escuro</button>
+          </span>
         </nav>
       </header>
 
@@ -1183,14 +1246,14 @@
         list.forEach((q, i) => BANK.push({ id: topic + i, topic, q }))
       }
     </script>
-    <script src="js/q-qualidade.js?v=9"></script>
-    <script src="js/q-normas.js?v=9"></script>
-    <script src="js/q-mpsbr.js?v=9"></script>
-    <script src="js/q-cmmi.js?v=9"></script>
-    <script src="js/q-cenarios.js?v=9"></script>
-    <script src="js/q-dificeis.js?v=9"></script>
-    <script src="js/conteudo.js?v=9"></script>
-    <script src="js/app.js?v=9"></script>
-    <script src="js/siglas.js?v=9"></script>
+    <script src="js/q-qualidade.js?v=10"></script>
+    <script src="js/q-normas.js?v=10"></script>
+    <script src="js/q-mpsbr.js?v=10"></script>
+    <script src="js/q-cmmi.js?v=10"></script>
+    <script src="js/q-cenarios.js?v=10"></script>
+    <script src="js/q-dificeis.js?v=10"></script>
+    <script src="js/conteudo.js?v=10"></script>
+    <script src="js/app.js?v=10"></script>
+    <script src="js/siglas.js?v=10"></script>
   </body>
 </html>
