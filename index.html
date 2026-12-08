@@ -616,17 +616,21 @@
         display: grid;
         grid-template-columns: minmax(0, 1fr) 380px;
         gap: 32px;
-        align-items: start;
       }
       .setup .card {
         margin: 0;
         padding: 22px 24px 24px;
       }
+      /* Os dois painéis têm a mesma altura, e os assuntos crescem para preencher o painel. */
       .pick {
         box-shadow: 6px 6px 0 var(--sky);
+        display: flex;
+        flex-direction: column;
       }
       .pick .tiles {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-rows: 1fr;
+        flex: 1;
       }
       .pick .tile {
         min-height: 96px;
@@ -1272,14 +1276,14 @@
         list.forEach((q, i) => BANK.push({ id: topic + i, topic, q }))
       }
     </script>
-    <script src="js/q-qualidade.js?v=12"></script>
-    <script src="js/q-normas.js?v=12"></script>
-    <script src="js/q-mpsbr.js?v=12"></script>
-    <script src="js/q-cmmi.js?v=12"></script>
-    <script src="js/q-cenarios.js?v=12"></script>
-    <script src="js/q-dificeis.js?v=12"></script>
-    <script src="js/conteudo.js?v=12"></script>
-    <script src="js/app.js?v=12"></script>
-    <script src="js/siglas.js?v=12"></script>
+    <script src="js/q-qualidade.js?v=13"></script>
+    <script src="js/q-normas.js?v=13"></script>
+    <script src="js/q-mpsbr.js?v=13"></script>
+    <script src="js/q-cmmi.js?v=13"></script>
+    <script src="js/q-cenarios.js?v=13"></script>
+    <script src="js/q-dificeis.js?v=13"></script>
+    <script src="js/conteudo.js?v=13"></script>
+    <script src="js/app.js?v=13"></script>
+    <script src="js/siglas.js?v=13"></script>
   </body>
 </html>
