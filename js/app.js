@@ -4,7 +4,8 @@ const TOPICS = [
   ["norm", "Normas e SQuaRE"],
   ["mps", "MPS.BR"],
   ["cmmi", "CMMI"],
-  ["cen", "Cenários"]
+  ["cen", "Cenários"],
+  ["dif", "Difíceis"]
 ]
 const KINDS = [["mc", "Marcar"], ["desc", "Descrever"], ["all", "Ambos"]]
 const SIZES = [["10", "10"], ["20", "20"], ["50", "50"], ["0", "Todas"]]
