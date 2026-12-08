@@ -8,7 +8,7 @@ const TOPICS = [
   ["dif", "Difíceis"]
 ]
 const KINDS = [["mc", "Marcar"], ["desc", "Descrever"], ["all", "Ambos"]]
-const SIZES = [["5", "5 questões"], ["10", "10 questões"]]
+const SIZES = [["5", "5 questões"], ["10", "10 questões"], ["20", "20 questões"]]
 const KEY = "pqs-quiz-v2"
 const HIST = "pqs-quiz-rodadas-v2"
 const topicName = Object.fromEntries(TOPICS)
@@ -130,7 +130,7 @@ function startRound(review) {
       return
     }
   }
-  pool = pool.slice(0, Math.min(10, Number(state.size)))
+  pool = pool.slice(0, Math.min(20, Number(state.size)))
   if (!pool.length) {
     alert("Todas as perguntas dessa escolha caíram na rodada anterior. Escolha outro assunto ou outro tipo.")
     return
