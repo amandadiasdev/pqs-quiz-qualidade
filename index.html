@@ -57,7 +57,7 @@
       h1 {
         font-size: 2rem;
         line-height: 1.15;
-        margin: 0 0 8px;
+        margin: 0;
       }
       .lead {
         margin: 0;
@@ -135,21 +135,6 @@
       }
       .row > b {
         min-width: 110px;
-      }
-      .chip {
-        font: inherit;
-        font-size: 0.95rem;
-        font-weight: 700;
-        border: 2px solid var(--line);
-        border-radius: 999px;
-        padding: 4px 14px;
-        background: #fff;
-        color: var(--ink);
-        cursor: pointer;
-      }
-      .chip[aria-pressed="true"] {
-        background: var(--cb, var(--sun));
-        box-shadow: 3px 3px 0 var(--line);
       }
       .btn {
         font: inherit;
@@ -311,16 +296,6 @@
         font-weight: 800;
         margin: 0;
       }
-      footer {
-        margin-top: 50px;
-        font-size: 0.85rem;
-        color: var(--muted);
-        border-top: 2px solid var(--line);
-        padding-top: 12px;
-      }
-      footer li {
-        margin: 4px 0;
-      }
       @media (max-width: 600px) {
         h1 {
           font-size: 1.6rem;
@@ -332,51 +307,696 @@
           grid-column: 1 / -1;
         }
       }
+      /* layout largo */
+      .wrap {
+        max-width: 1320px;
+        padding: 28px 28px 80px;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px 24px;
+      }
+      .total {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin: 0 0 10px;
+      }
+      .total b {
+        font-size: 2.4rem;
+        line-height: 1;
+      }
+      #setup {
+        margin: 0;
+        padding: 22px 24px 24px;
+        box-shadow: 6px 6px 0 var(--sun);
+      }
+      .step {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 1.1rem;
+        margin: 18px 0 10px;
+      }
+      .step:first-child {
+        margin-top: 0;
+      }
+      .step .n {
+        display: inline-grid;
+        place-items: center;
+        width: 30px;
+        height: 30px;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        background: var(--sun);
+        font-size: 0.95rem;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 28px;
+      }
+      .pair .tiles {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .tile {
+        font: inherit;
+        text-align: left;
+        position: relative;
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 12px 14px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        min-height: 78px;
+      }
+      .tile:hover {
+        background: var(--paper);
+      }
+      .tile .lb {
+        font-weight: 800;
+        font-size: 1.05rem;
+        line-height: 1.25;
+        padding-right: 34px;
+      }
+      .tile .ds {
+        font-size: 0.85rem;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+      .tile .ct {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        min-width: 28px;
+        height: 28px;
+        padding: 0 6px;
+        display: grid;
+        place-items: center;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 800;
+        background: var(--cb, var(--sun-bg));
+      }
+      .tile[aria-pressed="true"] {
+        background: var(--cb, var(--sun-bg));
+        box-shadow: 5px 5px 0 var(--c, var(--line));
+      }
+      .tile[aria-pressed="true"] .ct {
+        background: #fff;
+      }
+      .tile.num {
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+      .tile.num .lb {
+        font-size: 1.8rem;
+        padding: 0;
+        line-height: 1;
+      }
+      .go {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin-top: 24px;
+      }
+      .btn.big {
+        font-size: 1.15rem;
+        padding: 12px 28px;
+      }
+      /* progresso da rodada */
+      .track {
+        display: flex;
+        gap: 5px;
+        margin: 8px 0 0;
+      }
+      .track i {
+        flex: 1;
+        height: 14px;
+        border: 2px solid var(--line);
+        border-radius: 4px;
+        background: #fff;
+      }
+      .track i.c {
+        background: var(--leaf);
+      }
+      .track i.w {
+        background: var(--coral);
+      }
+      .track i.p {
+        background: var(--sun);
+      }
+      .track i.now {
+        background: var(--sky-bg);
+        border-width: 3px;
+      }
+      #quiz .ex {
+        margin-top: 18px;
+      }
+      .fbgrid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 14px;
+        margin-top: 14px;
+      }
+      .fbgrid > div {
+        margin: 0;
+      }
+      .quiz-foot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+      }
+      .sky {
+        --c: var(--sky);
+        --cb: var(--sky-bg);
+      }
+      .teal {
+        --c: var(--teal);
+        --cb: var(--teal-bg);
+      }
+      .grape {
+        --c: var(--grape);
+        --cb: var(--grape-bg);
+      }
+      .coral {
+        --c: var(--coral);
+        --cb: var(--coral-bg);
+      }
+      .sun {
+        --c: var(--sun);
+        --cb: var(--sun-bg);
+      }
+      .leaf {
+        --c: var(--leaf);
+        --cb: var(--leaf-bg);
+      }
+      /* abas */
+      .tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .tabs a {
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 18px;
+        font-weight: 800;
+        color: var(--ink);
+        text-decoration: none;
+        background: #fff;
+      }
+      .tabs a:hover {
+        background: var(--paper);
+      }
+      .tabs a[aria-current="page"] {
+        background: var(--sun);
+        box-shadow: 4px 4px 0 var(--line);
+      }
+      .view .card:first-child {
+        margin-top: 0;
+      }
+      /* conteúdo */
+      .study {
+        display: grid;
+        grid-template-columns: 300px minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+      }
+      .toc {
+        margin: 0;
+        padding: 16px;
+        position: sticky;
+        top: 20px;
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+      .toc .subj {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 14px;
+      }
+      .toc .subj button,
+      .toc .secs button {
+        font: inherit;
+        text-align: left;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .toc .subj button {
+        font-weight: 800;
+        padding: 8px 10px;
+        font-size: 0.95rem;
+      }
+      .toc .subj button[aria-pressed="true"] {
+        background: var(--cb);
+        box-shadow: 4px 4px 0 var(--c);
+      }
+      .toc .secs {
+        display: grid;
+        gap: 6px;
+        counter-reset: s;
+      }
+      .toc .secs button {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        padding: 6px 10px;
+        font-size: 0.92rem;
+        line-height: 1.3;
+        border-color: transparent;
+      }
+      .toc .secs button::before {
+        counter-increment: s;
+        content: counter(s);
+        flex: none;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border: 2px solid var(--line);
+        border-radius: 50%;
+        font-size: 0.8rem;
+        font-weight: 800;
+        background: #fff;
+      }
+      .toc .secs button:hover {
+        background: var(--paper);
+      }
+      .toc .secs button[aria-current="true"] {
+        border-color: var(--line);
+        background: var(--cb);
+        font-weight: 800;
+      }
+      .lesson {
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        box-shadow: 8px 8px 0 var(--c);
+      }
+      .lesson .lhead {
+        background: var(--cb);
+        border-bottom: 2px solid var(--line);
+        padding: 16px 24px;
+      }
+      .lesson .lhead h2 {
+        margin: 8px 0 0;
+        font-size: 1.7rem;
+      }
+      .lesson .lbody {
+        padding: 18px 24px 8px;
+      }
+      .lesson .lfoot {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
+        padding: 6px 24px 22px;
+      }
+      .lbody ul {
+        padding-left: 22px;
+        margin: 6px 0 12px;
+      }
+      .lbody li {
+        margin: 4px 0;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin: 14px 0;
+      }
+      .box {
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 16px;
+        background: var(--cb, #fff);
+        margin: 12px 0;
+      }
+      .grid2 .box {
+        margin: 0;
+      }
+      .box > b {
+        display: block;
+        font-size: 1.05rem;
+        margin-bottom: 4px;
+      }
+      .box p {
+        margin: 0;
+      }
+      .box ul {
+        margin: 4px 0 0;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 12px 0;
+      }
+      .chip {
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        padding: 3px 12px;
+        font-weight: 700;
+        font-size: 0.92rem;
+        background: var(--cb, #fff);
+      }
+      .box .chip {
+        background: #fff;
+      }
+      .mn {
+        border: 3px dashed var(--line);
+        border-radius: 12px;
+        padding: 12px 16px;
+        margin: 14px 0;
+        background: var(--sun-bg);
+      }
+      .mn-big {
+        font-family: Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        line-height: 1.25;
+        margin: 0 0 4px;
+      }
+      .mn p {
+        margin: 0;
+      }
+      .trap {
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 16px;
+        background: var(--coral-bg);
+        margin: 14px 0;
+      }
+      .trap ul {
+        margin: 4px 0 0;
+      }
+      .tbl {
+        overflow-x: auto;
+        margin: 14px 0;
+      }
+      .tbl table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        overflow: hidden;
+        font-size: 0.95rem;
+      }
+      .tbl th {
+        background: var(--sun-bg);
+        text-align: left;
+        border-bottom: 2px solid var(--line);
+      }
+      .tbl th,
+      .tbl td {
+        padding: 8px 12px;
+        vertical-align: top;
+      }
+      .tbl tr + tr td {
+        border-top: 1px solid #d8d4c8;
+      }
+      .tbl td:first-child {
+        font-weight: 700;
+      }
+      .ladder {
+        display: flex;
+        flex-direction: column-reverse;
+        gap: 8px;
+        margin: 14px 0;
+      }
+      .rung {
+        display: grid;
+        grid-template-columns: 64px minmax(140px, 220px) 1fr;
+        align-items: center;
+        gap: 12px;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 12px;
+        background: #fff;
+        margin-left: calc((var(--h) - 1) * 14px);
+      }
+      .rung .lv {
+        display: grid;
+        place-items: center;
+        height: 36px;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        background: var(--cb, var(--sun));
+        font-weight: 800;
+        font-size: 1.05rem;
+      }
+      .rung .nm {
+        font-weight: 800;
+        line-height: 1.3;
+      }
+      .rung .mo {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.35;
+      }
+      .funnel {
+        display: grid;
+        gap: 6px;
+        margin: 14px 0;
+        justify-items: center;
+      }
+      .funnel span {
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 6px 14px;
+        font-weight: 800;
+        background: var(--cb);
+        text-align: center;
+      }
+      .funnel span:nth-child(1) {
+        width: 100%;
+      }
+      .funnel span:nth-child(2) {
+        width: 84%;
+      }
+      .funnel span:nth-child(3) {
+        width: 68%;
+      }
+      .funnel span:nth-child(4) {
+        width: 52%;
+        background: #fff;
+      }
+      /* página de desempenho */
+      .dgrid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 32px;
+        align-items: start;
+      }
+      .dcard {
+        margin: 0;
+        padding: 20px 24px;
+      }
+      .dcard h2 {
+        margin: 0 0 12px;
+        font-size: 1.4rem;
+      }
+      .dcard.sum {
+        box-shadow: 6px 6px 0 var(--grape);
+      }
+      .dcard.todo {
+        box-shadow: 6px 6px 0 var(--sun);
+      }
+      .dcard.miss {
+        grid-column: 1 / -1;
+        box-shadow: 6px 6px 0 var(--coral);
+      }
+      .dcard .stat {
+        grid-template-columns: 130px 1fr 120px;
+      }
+      .dcard .stat .n {
+        color: var(--muted);
+        font-size: 0.88rem;
+        text-align: right;
+      }
+      .tr {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 12px;
+        align-items: center;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 14px;
+        margin: 10px 0;
+        background: var(--cb, #fff);
+      }
+      .tr p {
+        margin: 0;
+        font-size: 0.92rem;
+      }
+      .tr .acts {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .tr .btn {
+        padding: 4px 12px;
+        font-size: 0.9rem;
+        box-shadow: 3px 3px 0 var(--line);
+      }
+      .mq {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+        gap: 14px;
+      }
+      .mq .item {
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 12px 14px;
+        background: #fff;
+      }
+      .mq .item p {
+        margin: 6px 0 0;
+        font-size: 0.92rem;
+      }
+      .mq .q {
+        font-weight: 700;
+      }
+      @media (max-width: 1040px) {
+        .study,
+        .dgrid {
+          grid-template-columns: 1fr;
+        }
+        .toc {
+          position: static;
+        }
+      }
+      @media (min-width: 760px) {
+        .opts {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 760px) {
+        .wrap {
+          padding: 20px 16px 60px;
+        }
+        .tiles {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pair {
+          grid-template-columns: 1fr;
+        }
+        .fbgrid {
+          grid-template-columns: 1fr;
+        }
+        .tabs {
+          gap: 8px;
+        }
+        .tabs a {
+          padding: 6px 12px;
+          font-size: 0.95rem;
+        }
+        .toc .subj button {
+          padding: 6px 8px;
+          font-size: 0.85rem;
+        }
+        .toc .secs {
+          display: flex;
+          flex-wrap: wrap;
+        }
+        .toc .secs button {
+          padding: 4px 8px;
+          font-size: 0.85rem;
+          border-color: var(--line);
+        }
+        .rung {
+          grid-template-columns: 52px 1fr;
+          margin-left: 0;
+        }
+        .rung .mo {
+          grid-column: 1 / -1;
+        }
+        .mq {
+          grid-template-columns: 1fr;
+        }
+        .dcard .stat {
+          grid-template-columns: 90px 1fr;
+        }
+        .dcard .stat .n {
+          grid-column: 1 / -1;
+          text-align: left;
+        }
+        .tr {
+          grid-template-columns: 1fr;
+        }
+        .tr .acts {
+          justify-content: flex-start;
+        }
+      }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header>
         <h1>Quiz de PQS: Qualidade, SQuaRE, MPS.BR e CMMI</h1>
-        <p class="lead">
-          Perguntas no estilo da prova teórica do Prof. Gilleanes, feitas a partir das aulas e dos guias oficiais. Marque, leia a explicação e veja no fim da página os temas e as perguntas que você mais erra. Seu desempenho fica salvo só neste navegador.
-        </p>
+        <nav class="tabs" id="tabs">
+          <a href="#quiz" data-v="quiz">Quiz</a>
+          <a href="#conteudo" data-v="conteudo">Conteúdo</a>
+          <a href="#desempenho" data-v="desempenho">Desempenho</a>
+        </nav>
       </header>
 
-      <section class="card sun" id="setup">
-        <h2 style="margin-top: 0">Montar a rodada</h2>
-        <p>Nada vem marcado. Clique nas opções das três linhas e depois em <b>Começar</b>.</p>
-        <p class="muted">1. Assuntos: clique em um ou mais. Qualidade é a introdução à qualidade de software. Normas e SQuaRE são os organismos normativos e a ISO/IEC 25000. Cenários são casos práticos no estilo do professor. Difíceis são afirmações I, II e III para julgar.</p>
-        <div class="row" id="topics"><b>Assuntos</b></div>
-        <p class="muted">2. Tipo: Marcar tem quatro alternativas. Descrever pede uma resposta escrita, como na prova, e mostra a resposta-modelo.</p>
-        <div class="row" id="kinds"><b>Tipo</b></div>
-        <p class="muted">3. Quantidade: cada rodada tem no máximo 20 questões.</p>
-        <div class="row" id="sizes"><b>Quantidade</b></div>
-        <div class="row" style="margin-top: 14px">
-          <button class="btn" id="start">Começar</button>
-          <button class="btn alt" id="review">Revisar o que mais erro</button>
+      <main id="v-quiz" class="view">
+        <section class="card" id="setup">
+          <div class="step"><span class="n">1</span>Assuntos</div>
+          <div class="tiles" id="topics"></div>
+          <div class="pair">
+            <div>
+              <div class="step"><span class="n">2</span>Tipo</div>
+              <div class="tiles" id="kinds"></div>
+            </div>
+            <div>
+              <div class="step"><span class="n">3</span>Quantidade</div>
+              <div class="tiles" id="sizes"></div>
+            </div>
+          </div>
+          <div class="go">
+            <button class="btn big" id="start">Começar</button>
+            <button class="btn alt" id="review">Revisar o que mais erro</button>
+          </div>
+        </section>
+        <section id="quiz" hidden></section>
+      </main>
+
+      <main id="v-conteudo" class="view" hidden>
+        <div class="study">
+          <nav class="card toc" id="toc"></nav>
+          <article class="card lesson" id="lesson"></article>
         </div>
-        <p class="muted" id="pool"></p>
-      </section>
+      </main>
 
-      <section id="quiz" hidden></section>
-
-      <h2>Meu desempenho</h2>
-      <section class="card" id="stats"></section>
-
-      <footer>
-        <p><b>Fontes.</b> Transcrições das aulas de PQS (Introdução à Qualidade, Organismos Normativos e SQuaRE, MPS.BR e a aula em vídeo de CMMI), Guia Geral MPS de Software:2024 (Softex) e guia de referência rápida do CMMI 3.0.</p>
-        <p><b>Onde o professor e as fontes divergem.</b> As perguntas seguem a aula e avisam a diferença na explicação.</p>
-        <ul>
-          <li>Ele fala em certificação. O termo oficial no CMMI e no MPS.BR é avaliação (appraisal).</li>
-          <li>Ele disse que GPR e REQ evoluem no nível E. Pelo guia de 2024, evoluem no D.</li>
-          <li>No CP-A ele citou os itens 1 a 7 mais o 9. O guia exige 1 a 8 mais o 9.</li>
-          <li>Para 25022, 25023 e 25024 ele diz qualidade externa, interna e em uso. A ISO usa em uso, produto e dados.</li>
-          <li>A 25012 oficial tem três grupos de características. A aula usa dois (inerentes e dependentes do sistema).</li>
-          <li>A lista de 9 características de produto e 5 de uso da 25010 é a da aula. A revisão de 2023 renomeou algumas.</li>
-        </ul>
-        <p>O desempenho fica no localStorage deste navegador. Outra pessoa que abrir o link começa do zero.</p>
-      </footer>
+      <main id="v-desempenho" class="view" hidden>
+        <div id="des"></div>
+      </main>
     </div>
     <script>
       // Banco de perguntas preenchido pelos arquivos js/q-*.js
@@ -391,6 +1011,7 @@
     <script src="js/q-cmmi.js"></script>
     <script src="js/q-cenarios.js"></script>
     <script src="js/q-dificeis.js"></script>
+    <script src="js/conteudo.js"></script>
     <script src="js/app.js"></script>
   </body>
 </html>

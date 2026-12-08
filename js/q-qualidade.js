@@ -18,7 +18,7 @@ addQ("qual", [
     ["Foram copiadas literalmente do livro de Pressman.",
      "Foram tiradas da norma ISO/IEC 25030.",
      "Foram definidas pelo guia do MPS.BR."],
-    "O professor avisa que a lista não está exatamente como no livro."],
+    "Base em Sommerville, com adaptações do professor. Desconfie de opção que diga cópia fiel do livro."],
   ["Qual destas perguntas NÃO está na lista usada na aula para julgar a qualidade de um software?",
     "O software foi desenvolvido pela equipe mais barata disponível?",
     ["O software foi desenvolvido dentro dos prazos e custos estimados?",

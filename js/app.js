@@ -1,17 +1,18 @@
 // Lógica do quiz de PQS. Monta rodadas, corrige respostas e guarda o desempenho no localStorage.
+// Cada opção é [chave, nome, descrição curta].
 const TOPICS = [
-  ["qual", "Qualidade"],
-  ["norm", "Normas e SQuaRE"],
-  ["mps", "MPS.BR"],
-  ["cmmi", "CMMI"],
-  ["cen", "Cenários"],
-  ["dif", "Difíceis"]
+  ["qual", "Qualidade", "Fatores, manutenção e padrões"],
+  ["norm", "Normas e SQuaRE", "Organismos e ISO/IEC 25000"],
+  ["mps", "MPS.BR", "Níveis G a A e capacidade"],
+  ["cmmi", "CMMI", "Níveis 1 a 5 e áreas de prática"],
+  ["cen", "Cenários", "Casos práticos com tudo junto"],
+  ["dif", "Difíceis", "Julgar afirmações I, II e III"]
 ]
-const KINDS = [["mc", "Marcar"], ["desc", "Descrever"], ["all", "Ambos"]]
-const SIZES = [["5", "5 questões"], ["10", "10 questões"], ["20", "20 questões"]]
+const KINDS = [["mc", "Marcar", "4 alternativas"], ["desc", "Descrever", "Resposta escrita"], ["all", "Ambos", "Os dois tipos"]]
+const SIZES = [["5", "5", "questões"], ["10", "10", "questões"], ["20", "20", "questões"]]
 const KEY = "pqs-quiz-v2"
 const HIST = "pqs-quiz-rodadas-v2"
-const topicName = Object.fromEntries(TOPICS)
+const topicName = Object.fromEntries(TOPICS.map(([k, n]) => [k, n]))
 const $ = (s) => document.querySelector(s)
 
 const state = { topics: new Set(), kind: null, size: null }
@@ -75,15 +76,17 @@ function shuffle(a) {
 }
 const isMC = (item) => item.q.length === 4
 
-function chipGroup(box, list, isOn, onClick, cls) {
-  list.forEach(([k, label]) => {
+// Monta um grupo de cartões clicáveis. Em assuntos, mostra quantas perguntas cada um tem.
+function tileGroup(box, list, isOn, onClick, kind) {
+  list.forEach(([k, label, desc]) => {
     const b = document.createElement("button")
-    b.className = "chip" + (cls ? " t-" + k : "")
-    b.textContent = label
+    b.className = "tile" + (kind === "topic" ? " t-" + k : "") + (kind === "num" ? " num" : "")
+    const count = kind === "topic" ? '<span class="ct">' + BANK.filter((it) => it.topic === k).length + "</span>" : ""
+    b.innerHTML = '<span class="lb">' + esc(label) + '</span><span class="ds">' + esc(desc) + "</span>" + count
     b.setAttribute("aria-pressed", isOn(k))
     b.onclick = () => {
       onClick(k)
-      box.querySelectorAll(".chip").forEach((c, i) => c.setAttribute("aria-pressed", isOn(list[i][0])))
+      box.querySelectorAll(".tile").forEach((c, i) => c.setAttribute("aria-pressed", isOn(list[i][0])))
       updatePool()
     }
     box.appendChild(b)
@@ -106,16 +109,9 @@ function missing() {
   return m
 }
 function updatePool() {
-  const m = missing()
-  $("#start").disabled = m.length > 0
-  $("#review").disabled = m.length > 0
-  if (m.length) {
-    $("#pool").textContent = "Falta escolher " + m.join(", ").replace(/, ([^,]*)$/, " e $1") + "."
-    return
-  }
-  const n = filtered().length
-  const free = n - spaced(filtered()).length
-  $("#pool").textContent = n + " perguntas com essa escolha." + (free ? " " + free + " ficam de fora desta rodada porque caíram na rodada anterior." : "")
+  const off = missing().length > 0
+  $("#start").disabled = off
+  $("#review").disabled = off
 }
 
 function startRound(review) {
@@ -136,7 +132,7 @@ function startRound(review) {
     return
   }
   markRound(pool)
-  round = { list: pool, i: 0, score: 0, done: 0 }
+  round = { list: pool, i: 0, score: 0, done: 0, res: [] }
   $("#setup").hidden = true
   $("#quiz").hidden = false
   show()
@@ -146,9 +142,10 @@ function head(item) {
   const r = round
   return (
     '<div class="bar-top"><span>Pergunta ' + (r.i + 1) + " de " + r.list.length + "</span><span id='sc'>Acertos " + r.score + " de " + r.done + "</span></div>" +
+    '<div class="track">' + r.list.map((_, k) => "<i class='" + (r.res[k] || (k === r.i ? "now" : "")) + "'></i>").join("") + "</div>" +
     '<div class="ex t-' + item.topic + '"><div class="head"><span class="tag t-' + item.topic + '">' + topicName[item.topic] + "</span>" +
     '<span class="tag">' + (isMC(item) ? "Marcar" : "Descrever") + '</span><p class="stmt">' + esc(item.q[0]) + '</p></div><div class="body" id="qb"></div></div>' +
-    '<div class="row"><button class="btn alt" id="quit">Encerrar rodada</button></div>'
+    '<div class="quiz-foot"><button class="btn alt" id="quit">Encerrar rodada</button></div>'
   )
 }
 
@@ -177,11 +174,12 @@ function showMC(item) {
       })
       if (!ok) b.classList.add("wrong")
       record(item.id, ok ? "c" : "w")
+      mark(ok ? "c" : "w")
       round.done++
       if (ok) round.score++
       $("#sc").textContent = "Acertos " + round.score + " de " + round.done
       $("#fb").innerHTML =
-        '<div class="' + (ok ? "ans" : "check") + '"><b>' + (ok ? "Certo." : "Errado.") + "</b> " + (ok ? "" : "A resposta é " + esc(right)) + '</div><div class="why">' + esc(exp) + "</div>" + nextBtn()
+        '<div class="fbgrid"><div class="' + (ok ? "ans" : "check") + '"><b>' + (ok ? "Certo." : "Errado.") + "</b> Resposta certa: " + esc(right) + '</div><div class="why"><b>Dica:</b> ' + esc(exp) + "</div></div>" + nextBtn()
       bindNext()
     }
   })
@@ -190,16 +188,17 @@ function showMC(item) {
 function showDesc(item) {
   const [, model, pts] = item.q
   const box = $("#qb")
-  box.innerHTML = '<textarea id="txt" placeholder="Escreva sua resposta como na prova. Depois compare com a resposta-modelo."></textarea><div class="row"><button class="btn" id="see">Ver resposta-modelo</button></div><div id="fb"></div>'
+  box.innerHTML = '<textarea id="txt" placeholder="Sua resposta"></textarea><div class="row"><button class="btn" id="see">Ver resposta certa</button></div><div id="fb"></div>'
   $("#see").onclick = () => {
     $("#see").disabled = true
     $("#fb").innerHTML =
-      '<div class="ans"><b>Resposta-modelo.</b> ' + esc(model) + '</div><div class="why"><b>Pontos que valem nota</b><ul>' + pts.map((p) => "<li>" + esc(p) + "</li>").join("") + "</ul></div>" +
+      '<div class="fbgrid"><div class="ans"><b>Resposta certa:</b> ' + esc(model) + '</div><div class="why"><b>Dica:</b> não esqueça ' + pts.map((p) => esc(p.charAt(0).toLowerCase() + p.slice(1))).join(", ") + ".</div></div>" +
       '<p><b>Como você foi?</b></p><div class="row"><button class="btn leaf" data-r="c">Acertei</button><button class="btn" data-r="p">Parcial</button><button class="btn coral" data-r="w">Errei</button></div>'
     $("#fb").querySelectorAll("[data-r]").forEach((b) => {
       b.onclick = () => {
         const r = b.dataset.r
         record(item.id, r)
+        mark(r)
         round.done++
         if (r === "c") round.score++
         if (r === "p") round.score += 0.5
@@ -209,6 +208,12 @@ function showDesc(item) {
   }
 }
 
+// Pinta o quadradinho da pergunta atual na barra de progresso.
+function mark(r) {
+  round.res[round.i] = r
+  const dot = document.querySelectorAll(".track i")[round.i]
+  if (dot) dot.className = r
+}
 function nextBtn() {
   const last = round.i === round.list.length - 1
   return '<div class="row"><button class="btn" id="next">' + (last ? "Ver resultado" : "Próxima") + "</button></div>"
@@ -232,7 +237,6 @@ function finish() {
   $("#again").onclick = backToSetup
   $("#rev2").onclick = () => startRound(true)
   round = null
-  renderStats()
 }
 function backToSetup() {
   $("#quiz").hidden = true
@@ -241,10 +245,6 @@ function backToSetup() {
   $("#setup").scrollIntoView({ behavior: "smooth" })
 }
 
-function short(t) {
-  const one = t.replace(/\n/g, " ")
-  return one.length > 160 ? one.slice(0, 157) + "..." : one
-}
 function tally(r) {
   const parts = []
   if (r.w) parts.push(r.w + (r.w === 1 ? " erro" : " erros"))
@@ -252,42 +252,109 @@ function tally(r) {
   if (r.c) parts.push(r.c + (r.c === 1 ? " acerto" : " acertos"))
   return parts.join(", ")
 }
-function renderStats() {
-  const s = loadStats()
-  let html = ""
-  let any = false
-  TOPICS.forEach(([k, label]) => {
+// Acerto por assunto: { k: { c, n, pct } }, com parcial valendo meio.
+function byTopic(s) {
+  const out = {}
+  TOPICS.forEach(([k]) => {
     let c = 0
     let n = 0
     BANK.filter((it) => it.topic === k).forEach((it) => {
       const r = s[it.id]
       if (!r) return
-      const t = r.c + r.w + (r.p || 0)
-      n += t
+      n += r.c + r.w + (r.p || 0)
       c += r.c + 0.5 * (r.p || 0)
     })
-    if (n) any = true
-    const pct = n ? Math.round((100 * c) / n) : 0
-    html += '<div class="stat t-' + k + '"><b>' + label + '</b><div class="meter"><span style="width:' + pct + '%"></span></div><span class="n">' + (n ? pct + "% de " + n : "sem respostas") + "</span></div>"
+    out[k] = { c, n, pct: n ? Math.round((100 * c) / n) : null }
   })
+  return out
+}
+function tipOf(it) {
+  return isMC(it) ? it.q[3] : "não esqueça " + it.q[2].map((p) => p.charAt(0).toLowerCase() + p.slice(1)).join(", ") + "."
+}
+// Página de desempenho: resumo por assunto, o que treinar agora e perguntas mais erradas com resposta e dica.
+function renderDes() {
+  const s = loadStats()
+  const t = byTopic(s)
+  const tn = TOPICS.reduce((a, [k]) => a + t[k].n, 0)
+  const tc = TOPICS.reduce((a, [k]) => a + t[k].c, 0)
+  if (!tn) {
+    $("#des").innerHTML = '<section class="card dcard sum"><h2>Desempenho</h2><p class="muted">Responda perguntas no Quiz para ver seu acerto aqui.</p><a class="btn" href="#quiz">Ir para o Quiz</a></section>'
+    return
+  }
+  const bars = TOPICS.map(([k, label]) => '<div class="stat t-' + k + '"><b>' + label + '</b><div class="meter"><span style="width:' + (t[k].pct || 0) + '%"></span></div><span class="n">' + (t[k].n ? t[k].pct + "% de " + t[k].n : "sem respostas") + "</span></div>").join("")
+  // Primeiro os assuntos fracos já treinados, do pior para o melhor, depois os nunca treinados.
+  const weak = TOPICS.filter(([k]) => t[k].n && t[k].pct < 80).sort(([a], [b]) => t[a].pct - t[b].pct)
+  const order = weak.concat(TOPICS.filter(([k]) => !t[k].n))
+  const todo = (order.length ? "" : '<p class="muted">Tudo acima de 80%. Faça rodadas de Difíceis e Cenários.</p>') + order.slice(0, 4).map(([k, label]) => {
+    const why = t[k].n ? t[k].pct + "% de acerto" : "Ainda sem respostas"
+    const study = CONTENT.some((c) => c.k === k) ? '<a class="btn alt" href="#conteudo/' + k + '/0">Estudar</a>' : ""
+    return '<div class="tr t-' + k + '"><div><b>' + label + '</b><p>' + why + '</p></div><div class="acts">' + study + '<button class="btn" data-train="' + k + '">Treinar 10</button></div></div>'
+  }).join("")
   const worst = BANK.filter((it) => s[it.id] && errRate(s[it.id]) > 0)
     .sort((a, b) => errRate(s[b.id]) - errRate(s[a.id]) || s[b.id].w - s[a.id].w)
-    .slice(0, 10)
-  html += "<h3>Perguntas que você mais erra</h3>"
-  html += worst.length
-    ? '<ol class="worst">' + worst.map((it) => '<li><span class="tag t-' + it.topic + '">' + topicName[it.topic] + "</span>" + esc(short(it.q[0])) + ' <span class="muted">(' + tally(s[it.id]) + ")</span></li>").join("") + "</ol>"
+    .slice(0, 12)
+  const miss = worst.length
+    ? '<div class="mq">' + worst.map((it) => '<div class="item"><span class="tag t-' + it.topic + '">' + topicName[it.topic] + '</span><span class="muted">' + tally(s[it.id]) + '</span><p class="q">' + esc(it.q[0]) + '</p><p><b>Resposta certa:</b> ' + esc(it.q[1]) + '</p><p><b>Dica:</b> ' + esc(tipOf(it)) + "</p></div>").join("") + "</div>"
     : '<p class="muted">Nenhum erro registrado ainda.</p>'
-  if (any) html += '<div class="row"><button class="btn alt" id="reset">Apagar meu desempenho</button></div>'
-  $("#stats").innerHTML = (any ? "" : '<p class="muted">Responda algumas perguntas para ver o acerto por assunto.</p>') + html
-  if (any)
-    $("#reset").onclick = () => {
-      if (confirm("Apagar todo o desempenho salvo neste navegador?")) {
-        localStorage.removeItem(KEY)
-        localStorage.removeItem(HIST)
-        updatePool()
-        renderStats()
-      }
+  $("#des").innerHTML =
+    '<div class="dgrid"><section class="card dcard sum"><h2>Acerto por assunto</h2><p class="total"><b>' + Math.round((100 * tc) / tn) + '%</b><span class="muted">em ' + tn + " respostas</span></p>" + bars +
+    '<div class="row"><button class="btn alt" id="reset">Apagar meu desempenho</button></div></section>' +
+    '<section class="card dcard todo"><h2>O que treinar agora</h2>' + todo + '<div class="row"><button class="btn" id="revAll">Revisar as que mais erro</button></div></section>' +
+    '<section class="card dcard miss"><h2>Perguntas que você mais erra</h2>' + miss + "</section></div>"
+  $("#des").querySelectorAll("[data-train]").forEach((b) => (b.onclick = () => train([b.dataset.train], false)))
+  $("#revAll").onclick = () => train(TOPICS.map(([k]) => k), true)
+  $("#reset").onclick = () => {
+    if (confirm("Apagar todo o desempenho salvo neste navegador?")) {
+      localStorage.removeItem(KEY)
+      localStorage.removeItem(HIST)
+      renderDes()
     }
+  }
+}
+// Começa uma rodada de 10 com os assuntos dados, nos dois tipos de pergunta.
+function train(keys, review) {
+  state.topics = new Set(keys)
+  state.kind = "all"
+  state.size = "10"
+  syncTiles()
+  location.hash = "#quiz"
+  startRound(review)
+}
+
+// Conteúdo: sumário com botões à esquerda e uma seção curta por vez.
+const study = { k: CONTENT[0].k, i: 0 }
+function renderLesson() {
+  const subj = CONTENT.find((c) => c.k === study.k) || CONTENT[0]
+  const i = Math.min(Math.max(study.i, 0), subj.secs.length - 1)
+  const [title, kind, html] = subj.secs[i]
+  $("#toc").className = "card toc t-" + subj.k
+  $("#toc").innerHTML =
+    '<div class="subj">' + CONTENT.map((c) => '<button class="t-' + c.k + '" data-k="' + c.k + '" aria-pressed="' + (c.k === subj.k) + '">' + c.name + "</button>").join("") + "</div>" +
+    '<div class="secs">' + subj.secs.map((x, j) => '<button data-i="' + j + '" aria-current="' + (j === i) + '">' + x[0] + "</button>").join("") + "</div>"
+  const prev = i > 0 ? '<a class="btn alt" href="#conteudo/' + subj.k + "/" + (i - 1) + '">Anterior</a>' : "<span></span>"
+  const next = i < subj.secs.length - 1 ? '<a class="btn" href="#conteudo/' + subj.k + "/" + (i + 1) + '">Próxima</a>' : '<button class="btn" data-train="' + subj.k + '">Treinar ' + subj.name + "</button>"
+  $("#lesson").className = "card lesson t-" + subj.k
+  $("#lesson").innerHTML =
+    '<div class="lhead"><span class="tag">' + subj.name + '</span><span class="tag">' + kind + '</span><span class="tag">' + (i + 1) + " de " + subj.secs.length + "</span><h2>" + title + '</h2></div><div class="lbody">' + html + '</div><div class="lfoot">' + prev + next + "</div>"
+  $("#toc").querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => (location.hash = "#conteudo/" + b.dataset.k + "/0")))
+  $("#toc").querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => (location.hash = "#conteudo/" + subj.k + "/" + b.dataset.i)))
+  const tb = $("#lesson [data-train]")
+  if (tb) tb.onclick = () => train([subj.k], false)
+}
+
+// Abas: #quiz, #conteudo/assunto/seção e #desempenho.
+function route() {
+  const [v, k, i] = location.hash.slice(1).split("/")
+  const view = ["quiz", "conteudo", "desempenho"].includes(v) ? v : "quiz"
+  document.querySelectorAll(".view").forEach((m) => (m.hidden = m.id !== "v-" + view))
+  document.querySelectorAll("#tabs a").forEach((a) => (a.dataset.v === view ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")))
+  if (view === "conteudo") {
+    if (k) study.k = k
+    study.i = Number(i) || 0
+    renderLesson()
+  }
+  if (view === "desempenho") renderDes()
+  scrollTo(0, 0)
 }
 
 document.addEventListener("keydown", (e) => {
@@ -297,10 +364,18 @@ document.addEventListener("keydown", (e) => {
   if (k >= 0 && btns[k]) btns[k].click()
 })
 
-chipGroup($("#topics"), TOPICS, (k) => state.topics.has(k), (k) => (state.topics.has(k) ? state.topics.delete(k) : state.topics.add(k)), true)
-chipGroup($("#kinds"), KINDS, (k) => state.kind === k, (k) => (state.kind = k))
-chipGroup($("#sizes"), SIZES, (k) => state.size === k, (k) => (state.size = k))
+const tileSets = [
+  [$("#topics"), TOPICS, (k) => state.topics.has(k), (k) => (state.topics.has(k) ? state.topics.delete(k) : state.topics.add(k)), "topic"],
+  [$("#kinds"), KINDS, (k) => state.kind === k, (k) => (state.kind = k)],
+  [$("#sizes"), SIZES, (k) => state.size === k, (k) => (state.size = k), "num"]
+]
+tileSets.forEach((args) => tileGroup(...args))
+function syncTiles() {
+  tileSets.forEach(([box, list, isOn]) => box.querySelectorAll(".tile").forEach((c, i) => c.setAttribute("aria-pressed", isOn(list[i][0]))))
+  updatePool()
+}
 $("#start").onclick = () => startRound(false)
 $("#review").onclick = () => startRound(true)
+window.addEventListener("hashchange", route)
 updatePool()
-renderStats()
+route()

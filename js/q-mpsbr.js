@@ -222,7 +222,7 @@ addQ("mps", [
     ["O número de pessoas que executam o processo.",
      "O tempo que o processo leva para terminar.",
      "A quantidade de normas ISO que o processo segue."],
-    "O professor tropeça na palavra institucionalização na gravação."],
+    "Capacidade mede quanto o processo atinge seus objetivos e quanto está institucionalizado. Não confunda com nível de maturidade, que é da empresa."],
   ["Como a aula diz que os processos de projeto são tratados na capacidade?",
     "Como um único processo, enquanto cada processo organizacional é tratado como um processo específico.",
     ["Cada processo de projeto tem sua própria capacidade separada.",

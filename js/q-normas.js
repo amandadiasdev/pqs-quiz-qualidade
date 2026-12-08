@@ -120,7 +120,7 @@ addQ("norm", [
     ["2008.",
      "2011.",
      "2019."],
-    "O professor chama a versão de bem recente."],
+    "Na aula, a 25010 é de 2023 e a 25040 é de 2024. Não troque os anos das duas."],
   ["Em quantos grupos a aula divide a ISO/IEC 25010, e com quantas características cada um?",
     "Dois grupos. Qualidade do produto, com nove características, e qualidade em uso, com cinco.",
     ["Três grupos, com cinco características cada.",
