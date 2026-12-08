@@ -144,7 +144,7 @@ function head(item) {
     '<div class="bar-top"><span>Pergunta ' + (r.i + 1) + " de " + r.list.length + "</span><span id='sc'>Acertos " + r.score + " de " + r.done + "</span></div>" +
     '<div class="track">' + r.list.map((_, k) => "<i class='" + (r.res[k] || (k === r.i ? "now" : "")) + "'></i>").join("") + "</div>" +
     '<div class="ex t-' + item.topic + '"><div class="head"><span class="tag t-' + item.topic + '">' + topicName[item.topic] + "</span>" +
-    '<span class="tag">' + (isMC(item) ? "Marcar" : "Descrever") + '</span><p class="stmt">' + esc(item.q[0]) + '</p></div><div class="body" id="qb"></div></div>' +
+    '<span class="tag">' + (isMC(item) ? "Marcar" : "Descrever") + "</span>" + (item.again ? '<span class="tag again">De novo</span>' : "") + '<p class="stmt">' + esc(item.q[0]) + '</p></div><div class="body" id="qb"></div></div>' +
     '<div class="quiz-foot"><button class="btn alt" id="quit">Encerrar rodada</button></div>'
   )
 }
@@ -181,16 +181,12 @@ function showMC(item) {
         }
       })
       if (!ok) tag(b, "wrong", "Sua escolha")
-      record(item.id, ok ? "c" : "w")
-      mark(ok ? "c" : "w")
-      round.done++
-      if (ok) round.score++
-      $("#sc").textContent = "Acertos " + round.score + " de " + round.done
+      answer(item, ok ? "c" : "w")
       const letter = (k) => "ABCD"[k]
       const verdict = ok
         ? '<div class="verdict ok"><strong>✔ Você acertou</strong><span>A letra ' + letter(rightKey) + " é a certa.</span></div>"
         : '<div class="verdict no"><strong>✘ Você errou</strong><span>Você marcou ' + letter(b.dataset.k) + ". A certa é " + letter(rightKey) + ".</span></div>"
-      $("#fb").innerHTML = '<div class="fbgrid">' + verdict + '<div class="fbwhy"><span class="lbl">Por quê</span><p>' + esc(exp) + "</p></div></div>" + nextBtn()
+      $("#fb").innerHTML = '<div class="fbgrid">' + verdict + '<div class="fbwhy"><span class="lbl">Por quê</span><p>' + esc(exp) + "</p></div></div>" + nextBtn(item)
       bindNext()
     }
   })
@@ -204,15 +200,10 @@ function showDesc(item) {
     $("#see").disabled = true
     $("#fb").innerHTML =
       '<div class="fbgrid"><div class="fbwhy"><span class="lbl">Resposta certa</span><p>' + esc(model) + '</p></div><div class="fbwhy"><span class="lbl">Dica</span><p>Não esqueça ' + pts.map((p) => esc(p.charAt(0).toLowerCase() + p.slice(1))).join(", ") + ".</p></div></div>" +
-      '<p><b>Como você foi?</b></p><div class="row"><button class="btn leaf" data-r="c">Acertei</button><button class="btn" data-r="p">Parcial</button><button class="btn coral" data-r="w">Errei</button></div>'
+      '<p><b>Como você foi?</b></p><div class="row">' + reviewLink(item) + '<button class="btn leaf" data-r="c">Acertei</button><button class="btn" data-r="p">Parcial</button><button class="btn coral" data-r="w">Errei</button></div>'
     $("#fb").querySelectorAll("[data-r]").forEach((b) => {
       b.onclick = () => {
-        const r = b.dataset.r
-        record(item.id, r)
-        mark(r)
-        round.done++
-        if (r === "c") round.score++
-        if (r === "p") round.score += 0.5
+        answer(item, b.dataset.r)
         next()
       }
     })
@@ -225,9 +216,48 @@ function mark(r) {
   const dot = document.querySelectorAll(".track i")[round.i]
   if (dot) dot.className = r
 }
-function nextBtn() {
+// Registra a resposta. Errou na primeira vez: a pergunta volta no fim da rodada, uma vez só.
+// A repetição é treino, então não entra no placar nem no desempenho.
+function answer(item, r) {
+  mark(r)
+  if (item.again) return
+  record(item.id, r)
+  round.done++
+  if (r === "c") round.score++
+  if (r === "p") round.score += 0.5
+  if (r === "w") round.list.push({ ...item, again: true })
+  $("#sc").textContent = "Acertos " + round.score + " de " + round.done
+}
+
+// Acha a seção do Conteúdo que mais divide palavras com a pergunta, a resposta e a dica. Palavra do título vale mais.
+const STOP = new Set("para como qual quais mais pelo pela segundo aula professor sobre entre pode está isso essa esse quando onde também cada todo todos todas mesmo outro outra seus suas apenas".split(" "))
+// Tira acento e plural ("níveis" e "nível" viram "nivel"), para casar formas diferentes da mesma palavra.
+const stem = (w) => w.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/eis$/, "el").replace(/oes$/, "ao").replace(/s$/, "")
+const words = (t) => new Set((t.toLowerCase().replace(/<[^>]+>/g, " ").match(/[a-zà-ú0-9]{4,}/g) || []).filter((w) => !STOP.has(w)).map(stem))
+// Palavra rara (em poucas seções) pesa mais. Palavra do título pesa o triplo.
+const SECS = CONTENT.flatMap((c) => c.secs.map(([title, , html], i) => ({ k: c.k, i, body: words(html), head: words(title) })))
+const DF = {}
+SECS.forEach((x) => new Set([...x.body, ...x.head]).forEach((w) => (DF[w] = (DF[w] || 0) + 1)))
+function findSection(item) {
+  const q = words(item.q.flat().join(" "))
+  const own = SECS.filter((x) => x.k === item.topic)
+  const list = own.length ? own : SECS
+  let best = { x: list[0], n: -1 }
+  list.forEach((x) => {
+    let n = 0
+    q.forEach((w) => (n += ((x.body.has(w) ? 1 : 0) + (x.head.has(w) ? 3 : 0)) / (DF[w] || 1)))
+    if (n > best.n) best = { x, n }
+  })
+  return [best.x.k, best.x.i]
+}
+function reviewLink(item) {
+  const [k, i] = findSection(item)
+  return '<a class="btn alt" href="#conteudo/' + k + "/" + i + '">Rever no conteúdo</a>'
+}
+
+function nextBtn(item) {
   const last = round.i === round.list.length - 1
-  return '<div class="row"><button class="btn" id="next">' + (last ? "Ver resultado" : "Próxima") + "</button></div>"
+  return '<div class="row"><button class="btn" id="next">' + (last ? "Ver resultado" : "Próxima") + "</button>" + reviewLink(item) + "</div>"
 }
 function bindNext() {
   $("#next").onclick = next
@@ -346,7 +376,7 @@ function renderLesson() {
   const next = i < subj.secs.length - 1 ? '<a class="btn" href="#conteudo/' + subj.k + "/" + (i + 1) + '">Próxima</a>' : '<button class="btn" data-train="' + subj.k + '">Treinar ' + subj.name + "</button>"
   $("#lesson").className = "card lesson t-" + subj.k
   $("#lesson").innerHTML =
-    '<div class="lhead"><span class="tag">' + subj.name + '</span><span class="tag">' + kind + '</span><span class="tag">' + (i + 1) + " de " + subj.secs.length + "</span><h2>" + title + '</h2></div><div class="lbody">' + html + '</div><div class="lfoot">' + prev + next + "</div>"
+    '<div class="lhead"><span class="tag">' + subj.name + '</span><span class="tag">' + kind + '</span><span class="tag">' + (i + 1) + " de " + subj.secs.length + "</span><h2>" + title + '</h2></div><div class="lbody">' + html + '</div><div class="lfoot">' + prev + (round ? '<a class="btn alt" href="#quiz">Voltar à pergunta</a>' : "") + next + "</div>"
   $("#toc").querySelectorAll("[data-k]").forEach((b) => (b.onclick = () => (location.hash = "#conteudo/" + b.dataset.k + "/0")))
   $("#toc").querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => (location.hash = "#conteudo/" + subj.k + "/" + b.dataset.i)))
   const tb = $("#lesson [data-train]")
