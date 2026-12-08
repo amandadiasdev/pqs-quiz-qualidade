@@ -417,18 +417,19 @@ function syncTiles() {
 }
 $("#start").onclick = () => startRound(false)
 $("#review").onclick = () => startRound(true)
-// Tema claro ou escuro, salvo no navegador.
+// Tema claro ou escuro, salvo no navegador. O ícone mostra o tema para onde o botão leva.
 function paintTheme() {
-  $("#theme").querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.t === document.documentElement.dataset.theme))
+  const dark = document.documentElement.dataset.theme === "dark"
+  $("#theme").textContent = dark ? "☀" : "☾"
+  $("#theme").title = dark ? "Usar tema claro" : "Usar tema escuro"
+  $("#theme").setAttribute("aria-label", $("#theme").title)
 }
-$("#theme").querySelectorAll("button").forEach(
-  (b) =>
-    (b.onclick = () => {
-      document.documentElement.dataset.theme = b.dataset.t
-      localStorage.setItem("pqs-tema", b.dataset.t)
-      paintTheme()
-    })
-)
+$("#theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"
+  document.documentElement.dataset.theme = t
+  localStorage.setItem("pqs-tema", t)
+  paintTheme()
+}
 paintTheme()
 window.addEventListener("hashchange", route)
 updatePool()

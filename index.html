@@ -33,23 +33,29 @@
         --no-fill: #ffa294;
         --trap-fill: #ffb8ab;
         --rule: #d8d4c8;
+        --shadow: #1f2433;
+        --fill-ink: #1f2433;
         color-scheme: light;
       }
       /* Tema escuro: papel escuro, tinta clara, mesmas cores de destaque. Texto sobre cor forte usa --on, sempre escuro. */
       :root[data-theme="dark"] {
-        --ink: #ece8dc;
-        --muted: #a9adb8;
-        --paper: #14161f;
-        --line: #d9d4c6;
-        --card: #1e2130;
-        --coral-bg: #42251f;
-        --sun-bg: #3b3218;
-        --teal-bg: #133430;
-        --grape-bg: #2b2342;
-        --sky-bg: #1b2a45;
-        --leaf-bg: #183424;
-        --trap-fill: #5c2a24;
-        --rule: #3a3e4c;
+        --ink: #f1efe8;
+        --muted: #b9bdc8;
+        --paper: #0e1016;
+        --card: #191c26;
+        --line: #6b7286;
+        --shadow: #000;
+        --coral-bg: #4a211c;
+        --sun-bg: #3d3210;
+        --teal-bg: #0e3a36;
+        --grape-bg: #2d2150;
+        --sky-bg: #152c52;
+        --leaf-bg: #133d24;
+        --ok-fill: #1d6b38;
+        --no-fill: #7d2c24;
+        --trap-fill: #5e231d;
+        --rule: #2d3142;
+        --fill-ink: #f1efe8;
         color-scheme: dark;
       }
       * {
@@ -173,11 +179,11 @@
         background: var(--sun);
         color: var(--on);
         cursor: pointer;
-        box-shadow: 4px 4px 0 var(--line);
+        box-shadow: 4px 4px 0 var(--shadow);
       }
       .btn:active {
         transform: translate(2px, 2px);
-        box-shadow: 2px 2px 0 var(--line);
+        box-shadow: 2px 2px 0 var(--shadow);
       }
       .btn.alt {
         background: var(--card);
@@ -202,7 +208,7 @@
         background: var(--card);
         margin: 26px 0;
         overflow: hidden;
-        box-shadow: 8px 8px 0 var(--c, var(--line));
+        box-shadow: 8px 8px 0 var(--c, var(--shadow));
       }
       .ex .head {
         padding: 14px 18px;
@@ -271,9 +277,11 @@
         padding: 1px 8px;
       }
       .opt.right .mk {
+        color: var(--fill-ink);
         background: var(--ok-fill);
       }
       .opt.wrong .mk {
+        color: var(--fill-ink);
         background: var(--no-fill);
       }
       /* Veredito: bloco cheio de cor, letra grande. Explicação: cartão branco com etiqueta amarela. */
@@ -285,7 +293,7 @@
         flex-direction: column;
         justify-content: center;
         gap: 2px;
-        color: var(--on);
+        color: var(--fill-ink);
       }
       .verdict.ok {
         background: var(--ok-fill);
@@ -501,7 +509,7 @@
       }
       .tile[aria-pressed="true"] {
         background: var(--cb, var(--sun-bg));
-        box-shadow: 5px 5px 0 var(--c, var(--line));
+        box-shadow: 5px 5px 0 var(--c, var(--shadow));
       }
       .tile[aria-pressed="true"] .ct {
         background: var(--card);
@@ -534,7 +542,7 @@
         background: var(--card);
       }
       .tag.again {
-        color: var(--on);
+        color: var(--fill-ink);
         background: var(--no-fill);
       }
       .track i.c {
@@ -699,31 +707,42 @@
       .tabs a[aria-current="page"] {
         background: var(--sun);
         color: var(--on);
-        box-shadow: 4px 4px 0 var(--line);
+        box-shadow: 4px 4px 0 var(--shadow);
       }
-      /* Seletor de tema: duas opções lado a lado, a escolhida em amarelo. */
-      .theme {
-        display: inline-flex;
+      /* Troca de tema: botão redondo e discreto no canto superior direito. */
+      .mode {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        z-index: 40;
+        width: 38px;
+        height: 38px;
         border: 2px solid var(--line);
-        border-radius: 10px;
-        overflow: hidden;
-      }
-      .theme button {
-        font: inherit;
-        font-weight: 800;
-        font-size: 0.9rem;
-        border: 0;
-        padding: 8px 12px;
+        border-radius: 50%;
         background: var(--card);
         color: var(--ink);
+        font-size: 1.05rem;
+        line-height: 1;
         cursor: pointer;
+        opacity: 0.75;
       }
-      .theme button + button {
-        border-left: 2px solid var(--line);
+      .mode:hover,
+      .mode:focus-visible {
+        opacity: 1;
       }
-      .theme button[aria-pressed="true"] {
-        background: var(--sun);
-        color: var(--on);
+      /* Em tela estreita, o botão fica no canto do cabeçalho para não cobrir o cartão. */
+      @media (max-width: 1080px) {
+        header {
+          position: relative;
+        }
+        .mode {
+          position: absolute;
+          top: 10px;
+          right: 10px;
+          width: 32px;
+          height: 32px;
+          font-size: 0.95rem;
+        }
       }
       .view .card:first-child {
         margin-top: 0;
@@ -1074,7 +1093,7 @@
       .tr .btn {
         padding: 4px 12px;
         font-size: 0.9rem;
-        box-shadow: 3px 3px 0 var(--line);
+        box-shadow: 3px 3px 0 var(--shadow);
       }
       .mq {
         display: grid;
@@ -1198,15 +1217,12 @@
   <body>
     <div class="wrap">
       <header>
+        <button class="mode" id="theme" type="button"></button>
         <h1>Quiz de PQS: Qualidade, SQuaRE, MPS.BR e CMMI</h1>
         <nav class="tabs" id="tabs">
           <a href="#quiz" data-v="quiz">Quiz</a>
           <a href="#conteudo" data-v="conteudo">Conteúdo</a>
           <a href="#desempenho" data-v="desempenho">Desempenho</a>
-          <span class="theme" id="theme" role="group" aria-label="Tema">
-            <button type="button" data-t="light">☀ Claro</button>
-            <button type="button" data-t="dark">☾ Escuro</button>
-          </span>
         </nav>
       </header>
 
@@ -1246,14 +1262,14 @@
         list.forEach((q, i) => BANK.push({ id: topic + i, topic, q }))
       }
     </script>
-    <script src="js/q-qualidade.js?v=10"></script>
-    <script src="js/q-normas.js?v=10"></script>
-    <script src="js/q-mpsbr.js?v=10"></script>
-    <script src="js/q-cmmi.js?v=10"></script>
-    <script src="js/q-cenarios.js?v=10"></script>
-    <script src="js/q-dificeis.js?v=10"></script>
-    <script src="js/conteudo.js?v=10"></script>
-    <script src="js/app.js?v=10"></script>
-    <script src="js/siglas.js?v=10"></script>
+    <script src="js/q-qualidade.js?v=11"></script>
+    <script src="js/q-normas.js?v=11"></script>
+    <script src="js/q-mpsbr.js?v=11"></script>
+    <script src="js/q-cmmi.js?v=11"></script>
+    <script src="js/q-cenarios.js?v=11"></script>
+    <script src="js/q-dificeis.js?v=11"></script>
+    <script src="js/conteudo.js?v=11"></script>
+    <script src="js/app.js?v=11"></script>
+    <script src="js/siglas.js?v=11"></script>
   </body>
 </html>
