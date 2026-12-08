@@ -360,5 +360,9 @@ addQ("mps", [
     ["Origem de cada um.",
      "Custo, detalhamento e reconhecimento.",
      "Público preferencial de cada um.",
-     "Número de níveis."]]
+     "Número de níveis."]],
+  ["A empresa mantém uma pasta com modelos de documentos, checklists e a descrição do processo padrão, e melhora esse material a cada ano. Qual processo do MPS.BR é esse?", "Gerência de Processos (GPC).", ["Gerência de Configuração (GCO).", "Medição (MED).", "Projeto e Construção do Produto (PCP)."], "Esses materiais são ativos de processo. A GPC estabelece, mantém e melhora os ativos."],
+  ["A diretoria alinha os objetivos de negócio com os processos, os recursos e os projetos, e dá diretrizes gerais para todos. Qual processo do MPS.BR é esse?", "Gerência Organizacional de Software (OSW).", ["Gerência de Projetos (GPR).", "Gerência de Decisões (GDE).", "Capacitação (CAP)."], "A OSW fornece à gerência da organização instrumentos e métodos para apoiar os processos."],
+  ["A equipe junta o módulo de pagamento, o de estoque e uma biblioteca externa de emissão de nota fiscal, seguindo a estratégia da arquitetura. Qual processo do MPS.BR é esse?", "Integração do Produto (ITP).", ["Projeto e Construção do Produto (PCP).", "Aquisição (AQU).", "Verificação e Validação (VV)."], "A ITP une os componentes conforme a estratégia e, quando preciso, integra bibliotecas e componentes externos."],
+  ["Antes da entrega, a equipe instala o sistema na loja do cliente e confere se ele serve ao uso pretendido naquele ambiente. Qual processo do MPS.BR é esse?", "Verificação e Validação (VV), na meta de validação.", ["Integração do Produto (ITP).", "Engenharia de Requisitos (REQ).", "Gerência de Configuração (GCO)."], "A primeira meta da VV confere os produtos contra os requisitos. A segunda garante o uso pretendido no ambiente de funcionamento."]
 ])

@@ -406,5 +406,9 @@ addQ("norm", [
     "A ISO/IEC 25012 é o modelo de qualidade de dados. Na aula, ela divide as características em inerentes, que avaliam o dado em si independente do contexto (precisão, atualidade, completude, consistência, credibilidade e facilidade de entendimento), e dependentes do sistema, que avaliam o dado no contexto em que o sistema o usa (acessibilidade, conformidade, eficiência, portabilidade, precisão de representação, recuperabilidade, segurança, rastreabilidade e relevância). Exemplo: uma data de nascimento errada é problema inerente, e um sistema fora do ar que impede consultar a data é problema dependente do sistema.",
     ["Definição da 25012.",
      "As duas categorias com exemplos de características.",
-     "Um exemplo que diferencie as duas."]]
+     "Um exemplo que diferencie as duas."]],
+  ["Uma fabricante precisa que seus celulares liguem para aparelhos de outras marcas e operadoras. Os padrões de qual organismo ela segue?", "ETSI.", ["OMG.", "BSI.", "ANSI."], "O ETSI cria padrões de interoperabilidade e segurança para telecomunicações, como 3G, 4G e 5G."],
+  ["Uma equipe desenha os processos de negócio de um banco em diagramas BPMN e modela o sistema em UML. Qual organismo mantém essas duas linguagens?", "OMG (Object Management Group).", ["IEEE.", "ISO/IEC.", "NIST."], "A OMG também define CORBA, CWM e MOF."],
+  ["Uma empresa vai fornecer software para um sistema de defesa de países aliados. Quais normas de qualidade ela deve seguir, segundo a aula?", "As AQAP, da OTAN.", ["A BS 7925, do BSI.", "A IEEE 830.", "O Cybersecurity Framework, do ANSI."], "AQAP é Allied Quality Assurance Publications. O Cybersecurity Framework é do NIST."],
+  ["A equipe conta erros por mês e divide pelo total de transações para comparar meses diferentes. Qual norma da SQuaRE trata desses elementos de medida?", "ISO/IEC 25021 (medidas base e derivadas).", ["ISO/IEC 25012.", "ISO/IEC 25030.", "ISO/IEC 25041."], "A contagem de erros é medida base. A divisão gera uma medida derivada."]
 ])
