@@ -329,11 +329,6 @@
         font-size: 2.4rem;
         line-height: 1;
       }
-      #setup {
-        margin: 0;
-        padding: 22px 24px 24px;
-        box-shadow: 6px 6px 0 var(--sun);
-      }
       .step {
         display: flex;
         align-items: center;
@@ -359,14 +354,6 @@
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 14px;
-      }
-      .pair {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 0 28px;
-      }
-      .pair .tiles {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
       .tile {
         font: inherit;
@@ -428,13 +415,6 @@
         font-size: 1.8rem;
         padding: 0;
         line-height: 1;
-      }
-      .go {
-        display: flex;
-        flex-wrap: wrap;
-        align-items: center;
-        gap: 14px;
-        margin-top: 24px;
       }
       .btn.big {
         font-size: 1.15rem;
@@ -508,6 +488,89 @@
       .leaf {
         --c: var(--leaf);
         --cb: var(--leaf-bg);
+      }
+      /* tela de início */
+      .setup {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 380px;
+        gap: 32px;
+        align-items: start;
+      }
+      .setup .card {
+        margin: 0;
+        padding: 22px 24px 24px;
+      }
+      .pick {
+        box-shadow: 6px 6px 0 var(--sky);
+      }
+      .pick .tiles {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .pick .tile {
+        min-height: 96px;
+        padding: 14px 16px;
+        border-left-width: 2px;
+        background: var(--cb);
+      }
+      .pick .tile[aria-pressed="false"] {
+        background: #fff;
+      }
+      .pick .tile .lb {
+        font-size: 1.15rem;
+      }
+      .panel {
+        box-shadow: 6px 6px 0 var(--sun);
+        display: flex;
+        flex-direction: column;
+        position: sticky;
+        top: 20px;
+      }
+      .panel .step {
+        margin: 22px 0 10px;
+      }
+      .panel .step:first-child {
+        margin-top: 0;
+      }
+      .seg {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      .seg .tile {
+        border: 0;
+        border-radius: 0;
+        min-height: 64px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 8px 6px;
+      }
+      .seg .tile + .tile {
+        border-left: 2px solid var(--line);
+      }
+      .seg .tile .lb {
+        padding: 0;
+        font-size: 1rem;
+      }
+      .seg .tile.num .lb {
+        font-size: 1.6rem;
+      }
+      .seg .tile[aria-pressed="true"] {
+        background: var(--sun);
+        box-shadow: none;
+      }
+      .seg .tile[aria-pressed="true"] .ds {
+        color: var(--ink);
+      }
+      .panel .btn.big {
+        margin-top: 26px;
+        width: 100%;
+      }
+      .panel .btn.alt {
+        width: 100%;
+        margin-top: 8px;
       }
       /* abas */
       .tabs {
@@ -882,11 +945,13 @@
         font-weight: 700;
       }
       @media (max-width: 1040px) {
+        .setup,
         .study,
         .dgrid {
           grid-template-columns: 1fr;
         }
-        .toc {
+        .toc,
+        .panel {
           position: static;
         }
       }
@@ -901,9 +966,6 @@
         }
         .tiles {
           grid-template-columns: 1fr 1fr;
-        }
-        .pair {
-          grid-template-columns: 1fr;
         }
         .fbgrid {
           grid-template-columns: 1fr;
@@ -966,24 +1028,20 @@
       </header>
 
       <main id="v-quiz" class="view">
-        <section class="card" id="setup">
-          <div class="step"><span class="n">1</span>Assuntos</div>
-          <div class="tiles" id="topics"></div>
-          <div class="pair">
-            <div>
-              <div class="step"><span class="n">2</span>Tipo</div>
-              <div class="tiles" id="kinds"></div>
-            </div>
-            <div>
-              <div class="step"><span class="n">3</span>Quantidade</div>
-              <div class="tiles" id="sizes"></div>
-            </div>
-          </div>
-          <div class="go">
+        <div class="setup" id="setup">
+          <section class="card pick">
+            <div class="step"><span class="n">1</span>Escolha os assuntos</div>
+            <div class="tiles" id="topics"></div>
+          </section>
+          <section class="card panel">
+            <div class="step"><span class="n">2</span>Tipo de pergunta</div>
+            <div class="seg" id="kinds"></div>
+            <div class="step"><span class="n">3</span>Quantas perguntas</div>
+            <div class="seg" id="sizes"></div>
             <button class="btn big" id="start">Começar</button>
             <button class="btn alt" id="review">Revisar o que mais erro</button>
-          </div>
-        </section>
+          </section>
+        </div>
         <section id="quiz" hidden></section>
       </main>
 
@@ -1005,13 +1063,13 @@
         list.forEach((q, i) => BANK.push({ id: topic + i, topic, q }))
       }
     </script>
-    <script src="js/q-qualidade.js"></script>
-    <script src="js/q-normas.js"></script>
-    <script src="js/q-mpsbr.js"></script>
-    <script src="js/q-cmmi.js"></script>
-    <script src="js/q-cenarios.js"></script>
-    <script src="js/q-dificeis.js"></script>
-    <script src="js/conteudo.js"></script>
-    <script src="js/app.js"></script>
+    <script src="js/q-qualidade.js?v=3"></script>
+    <script src="js/q-normas.js?v=3"></script>
+    <script src="js/q-mpsbr.js?v=3"></script>
+    <script src="js/q-cmmi.js?v=3"></script>
+    <script src="js/q-cenarios.js?v=3"></script>
+    <script src="js/q-dificeis.js?v=3"></script>
+    <script src="js/conteudo.js?v=3"></script>
+    <script src="js/app.js?v=3"></script>
   </body>
 </html>
