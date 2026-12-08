@@ -210,13 +210,18 @@
         font-weight: 800;
         min-width: 1.4em;
       }
-      .opt.right {
-        background: var(--leaf-bg);
+      /* A alternativa marcada fica branca com sublinhado forte, para não se confundir com a caixa de resposta abaixo. */
+      .opt.right,
+      .opt.wrong {
         border-width: 3px;
       }
-      .opt.wrong {
-        background: var(--coral-bg);
-        border-width: 3px;
+      .opt.right span:last-child {
+        text-decoration: underline 4px var(--leaf);
+        text-underline-offset: 5px;
+        font-weight: 700;
+      }
+      .opt.wrong span:last-child {
+        text-decoration: line-through 3px var(--coral);
       }
       .opt:disabled {
         cursor: default;
@@ -706,9 +711,12 @@
       }
       .grid2 {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr));
         gap: 16px;
-        margin: 14px 0;
+        margin: 16px 0;
+      }
+      .lbody .grid2 > * {
+        margin: 0;
       }
       .box {
         border: 2px solid var(--line);
@@ -766,11 +774,21 @@
         margin: 0;
       }
       .trap {
-        border: 2px solid var(--line);
+        border: 3px solid var(--line);
         border-radius: 10px;
         padding: 12px 16px;
-        background: var(--coral-bg);
-        margin: 14px 0;
+        background: #ffb8ab;
+        box-shadow: 5px 5px 0 var(--coral);
+        margin: 16px 0;
+      }
+      .trap > b {
+        display: inline-block;
+        background: var(--coral);
+        color: var(--ink);
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 0 10px;
+        margin-bottom: 4px;
       }
       .trap ul {
         margin: 4px 0 0;
@@ -990,6 +1008,12 @@
           font-size: 0.85rem;
           border-color: var(--line);
         }
+        .grid2 {
+          grid-template-columns: 1fr;
+        }
+        .grid2 > * {
+          grid-column: auto !important;
+        }
         .rung {
           grid-template-columns: 52px 1fr;
           margin-left: 0;
@@ -1013,6 +1037,29 @@
         .tr .acts {
           justify-content: flex-start;
         }
+      }
+      abbr.sg {
+        text-decoration: underline dotted 2px;
+        text-underline-offset: 3px;
+        cursor: help;
+      }
+      abbr.sg:focus-visible {
+        outline: 2px solid var(--line);
+        border-radius: 3px;
+      }
+      #tip {
+        position: fixed;
+        z-index: 50;
+        max-width: min(340px, calc(100vw - 16px));
+        background: var(--ink);
+        color: #fffdf7;
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 4px 4px 0 var(--sun);
+        padding: 8px 12px;
+        font-size: 15px;
+        line-height: 1.4;
+        pointer-events: none;
       }
     </style>
   </head>
@@ -1063,13 +1110,14 @@
         list.forEach((q, i) => BANK.push({ id: topic + i, topic, q }))
       }
     </script>
-    <script src="js/q-qualidade.js?v=3"></script>
-    <script src="js/q-normas.js?v=3"></script>
-    <script src="js/q-mpsbr.js?v=3"></script>
-    <script src="js/q-cmmi.js?v=3"></script>
-    <script src="js/q-cenarios.js?v=3"></script>
-    <script src="js/q-dificeis.js?v=3"></script>
-    <script src="js/conteudo.js?v=3"></script>
-    <script src="js/app.js?v=3"></script>
+    <script src="js/q-qualidade.js?v=5"></script>
+    <script src="js/q-normas.js?v=5"></script>
+    <script src="js/q-mpsbr.js?v=5"></script>
+    <script src="js/q-cmmi.js?v=5"></script>
+    <script src="js/q-cenarios.js?v=5"></script>
+    <script src="js/q-dificeis.js?v=5"></script>
+    <script src="js/conteudo.js?v=5"></script>
+    <script src="js/app.js?v=5"></script>
+    <script src="js/siglas.js?v=5"></script>
   </body>
 </html>

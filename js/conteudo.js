@@ -3,7 +3,13 @@
 const ul = (xs) => "<ul>" + xs.map((x) => "<li>" + x + "</li>").join("") + "</ul>"
 const chips = (xs, c) => '<div class="chips">' + xs.map((x) => '<span class="chip ' + (c || "") + '">' + x + "</span>").join("") + "</div>"
 const box = (title, body, c) => '<div class="box ' + (c || "") + '"><b>' + title + "</b>" + body + "</div>"
-const grid = (...xs) => '<div class="grid2">' + xs.join("") + "</div>"
+// Grade sem buraco: 4 itens viram 2 por 2. Senão, até 3 colunas, e o último item ocupa o que sobrar da linha.
+const grid = (...xs) => {
+  const cols = xs.length === 4 ? 2 : Math.min(xs.length, 3)
+  const rest = xs.length % cols
+  if (rest) xs[xs.length - 1] = xs[xs.length - 1].replace('<div class="', '<div style="grid-column: span ' + (cols - rest + 1) + '" class="')
+  return '<div class="grid2" style="--cols:' + cols + '">' + xs.join("") + "</div>"
+}
 const mn = (big, rest) => '<div class="mn"><p class="mn-big">' + big + "</p>" + rest + "</div>"
 const trap = (xs) => '<div class="trap"><b>Pegadinhas</b>' + ul(xs) + "</div>"
 const table = (head, rows) =>
@@ -27,9 +33,9 @@ const CONTENT = [
           box("Antes", ul(["Requisitos", "Prazos e custos"]), "sky"),
           box("Uso", ul(["Usabilidade"]), "teal"),
           box("Depois", ul(["Manutenibilidade", "Reusabilidade", "Documentação"]), "grape"),
-          box("Controle", ul(["Inspeções e testes", "Processo de desenvolvimento", "Padrões"]), "coral")
-        ) +
-        trap(["Linguagem de programação não é fator da aula.", "O professor diz que outros autores e normas ISO listam outros fatores."])],
+          box("Controle", ul(["Inspeções e testes", "Processo de desenvolvimento", "Padrões"]), "coral"),
+          trap(["Linguagem de programação não é fator da aula.", "O professor diz que outros autores e normas ISO listam outros fatores."])
+        )],
       ["Prazos, custos e estimativa", "Resumo",
         ul([
           "Ponto de partida: uma boa engenharia de requisitos. Sem entender o problema, nenhuma técnica de estimativa ajuda.",
@@ -57,9 +63,10 @@ const CONTENT = [
         grid(
           box("Padrão de produto", "<p>Documentos, documentação e codificação. Exemplo: cabeçalho de comentário em toda classe.</p>", "sky"),
           box("Padrão de processo", "<p>Que processos usar, como verificar e validar, que documentos e marcos existem.</p>", "grape")
+,
+          box("3 razões para ter padrões", ul(["Guardam a sabedoria da organização.", "Dão um arcabouço para definir qualidade.", "Dão continuidade quando pessoas saem."]), "sun"),
+          box("3 formas de vencer a resistência", ul(["Envolver os engenheiros na escolha.", "Revisar e modificar os padrões com frequência.", "Dar ferramentas de apoio."]), "leaf")
         ) +
-        box("3 razões para ter padrões", ul(["Guardam a sabedoria da organização.", "Dão um arcabouço para definir qualidade.", "Dão continuidade quando pessoas saem."]), "sun") +
-        box("3 formas de vencer a resistência", ul(["Envolver os engenheiros na escolha.", "Revisar e modificar os padrões com frequência.", "Dar ferramentas de apoio."]), "leaf") +
         trap(["Organismos da aula: DoD, ANSI, BSI, OTAN, ISO e IEEE. Softex aparece só no MPS.BR.", "Manual que vira Bíblia envelhece, porque o desenvolvimento muda rápido."])]
     ]
   },
@@ -91,10 +98,10 @@ const CONTENT = [
       ["ISO/IEC 25010", "Visual",
         grid(
           box("Produto: 9", ul(["Funcionalidade", "Desempenho e eficiência", "Compatibilidade", "Usabilidade", "Confiabilidade", "Proteção e segurança", "Manutenibilidade", "Portabilidade", "Sustentabilidade"]), "teal"),
-          box("Em uso: 5", ul(["Eficácia", "Eficiência", "Satisfação", "Prevenção de riscos", "Cobertura de contexto"]), "sun") +
-            mn("Eu Estudo Sempre Para Conseguir", "<p>Eficácia, Eficiência, Satisfação, Prevenção de riscos, Cobertura de contexto.</p>")
-        ) +
-        trap(["Satisfação é de uso. Manutenibilidade é de produto.", "Compatibilidade é interoperar e coexistir. Rodar em vários sistemas é portabilidade.", "Eficácia olha o resultado. Eficiência olha o gasto para chegar nele.", "Acessibilidade entra em usabilidade."])],
+          box("Em uso: 5", ul(["Eficácia", "Eficiência", "Satisfação", "Prevenção de riscos", "Cobertura de contexto"]), "sun"),
+          mn("Eu Estudo Sempre Para Conseguir", "<p>Eficácia, Eficiência, Satisfação, Prevenção de riscos, Cobertura de contexto.</p>"),
+          trap(["Satisfação é de uso. Manutenibilidade é de produto.", "Compatibilidade é interoperar e coexistir. Rodar em vários sistemas é portabilidade.", "Eficácia olha o resultado. Eficiência olha o gasto para chegar nele.", "Acessibilidade entra em usabilidade."])
+        )],
       ["ISO/IEC 25012: dados", "Visual",
         grid(
           box("Inerentes", "<p>O dado em si.</p>" + chips(["Precisão", "Atualidade", "Completude", "Consistência", "Credibilidade", "Facilidade de entendimento"], "teal"), "teal"),
