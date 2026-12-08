@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<!-- Quiz de estudo para a prova teórica de PQS (Unipampa): Qualidade, Normas/SQuaRE, MPS.BR e CMMI. O desempenho fica salvo no navegador (localStorage). -->
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Quiz de PQS: Qualidade, SQuaRE, MPS.BR e CMMI</title>
+    <style>
+      :root {
+        --ink: #1f2433;
+        --muted: #5f6675;
+        --paper: #fffdf7;
+        --line: #1f2433;
+        --coral: #ff6b57;
+        --coral-bg: #ffe3dd;
+        --sun: #ffc531;
+        --sun-bg: #fff3c7;
+        --teal: #15a39a;
+        --teal-bg: #d4f3ef;
+        --grape: #7b4fd6;
+        --grape-bg: #e9dffb;
+        --sky: #2f80ed;
+        --sky-bg: #dbe9ff;
+        --leaf: #2e9e4f;
+        --leaf-bg: #dcf5e3;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      body {
+        margin: 0;
+        font:
+          17px/1.6 system-ui,
+          -apple-system,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        color: var(--ink);
+        background: var(--paper);
+      }
+      .wrap {
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 28px 18px 80px;
+      }
+      header {
+        border: 2px solid var(--line);
+        border-radius: 14px;
+        padding: 22px 24px;
+        background: #fff;
+        box-shadow: 6px 6px 0 var(--teal);
+      }
+      h1 {
+        font-size: 2rem;
+        line-height: 1.15;
+        margin: 0 0 8px;
+      }
+      .lead {
+        margin: 0;
+        color: var(--muted);
+        font-size: 1.05rem;
+      }
+      h2 {
+        font-size: 1.6rem;
+        margin: 40px 0 12px;
+        line-height: 1.2;
+      }
+      h3 {
+        font-size: 1.1rem;
+        margin: 16px 0 6px;
+      }
+      p {
+        margin: 0 0 12px;
+      }
+      .card {
+        border: 2px solid var(--line);
+        border-radius: 12px;
+        padding: 16px 18px;
+        background: #fff;
+        margin: 14px 0;
+      }
+      .card.sun {
+        background: var(--sun-bg);
+      }
+      .tag {
+        display: inline-block;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        padding: 2px 10px;
+        margin: 0 6px 8px 0;
+        background: #fff;
+      }
+      .t-qual {
+        --c: var(--sky);
+        --cb: var(--sky-bg);
+      }
+      .t-norm {
+        --c: var(--teal);
+        --cb: var(--teal-bg);
+      }
+      .t-mps {
+        --c: var(--grape);
+        --cb: var(--grape-bg);
+      }
+      .t-cmmi {
+        --c: var(--coral);
+        --cb: var(--coral-bg);
+      }
+      .t-cen {
+        --c: var(--sun);
+        --cb: var(--sun-bg);
+      }
+      .tag[class*="t-"] {
+        background: var(--cb);
+      }
+      /* controles */
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        margin: 8px 0;
+      }
+      .row > b {
+        min-width: 110px;
+      }
+      .chip {
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 700;
+        border: 2px solid var(--line);
+        border-radius: 999px;
+        padding: 4px 14px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .chip[aria-pressed="true"] {
+        background: var(--cb, var(--sun));
+        box-shadow: 3px 3px 0 var(--line);
+      }
+      .btn {
+        font: inherit;
+        font-weight: 800;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 8px 18px;
+        background: var(--sun);
+        color: var(--ink);
+        cursor: pointer;
+        box-shadow: 4px 4px 0 var(--line);
+      }
+      .btn:active {
+        transform: translate(2px, 2px);
+        box-shadow: 2px 2px 0 var(--line);
+      }
+      .btn.alt {
+        background: #fff;
+      }
+      .btn.leaf {
+        background: var(--leaf-bg);
+      }
+      .btn.coral {
+        background: var(--coral-bg);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      /* pergunta */
+      .ex {
+        border: 3px solid var(--line);
+        border-radius: 14px;
+        background: #fff;
+        margin: 26px 0;
+        overflow: hidden;
+        box-shadow: 8px 8px 0 var(--c, var(--line));
+      }
+      .ex .head {
+        padding: 14px 18px;
+        border-bottom: 2px solid var(--line);
+        background: var(--cb, var(--sun-bg));
+      }
+      .ex .stmt {
+        font-size: 1.12rem;
+        font-weight: 700;
+        white-space: pre-line;
+        margin: 0;
+      }
+      .ex .body {
+        padding: 14px 18px 18px;
+      }
+      .opts {
+        display: grid;
+        gap: 10px;
+      }
+      .opt {
+        font: inherit;
+        text-align: left;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 14px;
+        background: #fff;
+        color: var(--ink);
+        cursor: pointer;
+        display: flex;
+        gap: 10px;
+      }
+      .opt:hover:not(:disabled) {
+        background: var(--paper);
+      }
+      .opt .k {
+        font-weight: 800;
+        min-width: 1.4em;
+      }
+      .opt.right {
+        background: var(--leaf-bg);
+        border-width: 3px;
+      }
+      .opt.wrong {
+        background: var(--coral-bg);
+        border-width: 3px;
+      }
+      .opt:disabled {
+        cursor: default;
+      }
+      textarea {
+        width: 100%;
+        min-height: 140px;
+        font: inherit;
+        border: 2px solid var(--line);
+        border-radius: 10px;
+        padding: 10px 12px;
+        background: var(--paper);
+      }
+      .why,
+      .ans,
+      .check {
+        border: 2px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 14px;
+        margin: 12px 0 6px;
+      }
+      .why {
+        background: var(--sun-bg);
+      }
+      .ans {
+        background: var(--leaf-bg);
+      }
+      .check {
+        background: var(--coral-bg);
+      }
+      .why ul {
+        margin: 6px 0 0;
+        padding-left: 20px;
+      }
+      .bar-top {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      /* desempenho */
+      .stat {
+        display: grid;
+        grid-template-columns: 120px 1fr 110px;
+        gap: 10px;
+        align-items: center;
+        margin: 8px 0;
+        font-size: 0.95rem;
+      }
+      .meter {
+        height: 18px;
+        border: 2px solid var(--line);
+        border-radius: 6px;
+        background: #fff;
+        overflow: hidden;
+      }
+      .meter > span {
+        display: block;
+        height: 100%;
+        background: var(--c, var(--leaf));
+      }
+      ol.worst {
+        padding-left: 22px;
+        margin: 6px 0;
+      }
+      ol.worst li {
+        margin: 6px 0;
+      }
+      .muted {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+      .big {
+        font-size: 2.4rem;
+        font-weight: 800;
+        margin: 0;
+      }
+      footer {
+        margin-top: 50px;
+        font-size: 0.85rem;
+        color: var(--muted);
+        border-top: 2px solid var(--line);
+        padding-top: 12px;
+      }
+      footer li {
+        margin: 4px 0;
+      }
+      @media (max-width: 600px) {
+        h1 {
+          font-size: 1.6rem;
+        }
+        .stat {
+          grid-template-columns: 90px 1fr;
+        }
+        .stat .n {
+          grid-column: 1 / -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header>
+        <h1>Quiz de PQS: Qualidade, SQuaRE, MPS.BR e CMMI</h1>
+        <p class="lead">
+          Perguntas no estilo da prova teórica do Prof. Gilleanes, feitas a partir das aulas e dos guias oficiais. Marque, leia a explicação e veja no fim da página os temas e as perguntas que você mais erra. Seu desempenho fica salvo só neste navegador.
+        </p>
+      </header>
+
+      <section class="card sun" id="setup">
+        <h2 style="margin-top: 0">Montar a rodada</h2>
+        <div class="row" id="topics"><b>Assuntos</b></div>
+        <div class="row" id="kinds"><b>Tipo</b></div>
+        <div class="row" id="sizes"><b>Quantidade</b></div>
+        <div class="row" style="margin-top: 14px">
+          <button class="btn" id="start">Começar</button>
+          <button class="btn alt" id="review">Revisar o que mais erro</button>
+        </div>
+        <p class="muted" id="pool"></p>
+      </section>
+
+      <section id="quiz" hidden></section>
+
+      <h2>Meu desempenho</h2>
+      <section class="card" id="stats"></section>
+
+      <footer>
+        <p><b>Fontes.</b> Transcrições das aulas de PQS (Introdução à Qualidade, Organismos Normativos e SQuaRE, MPS.BR e a aula em vídeo de CMMI), Guia Geral MPS de Software:2024 (Softex) e guia de referência rápida do CMMI 3.0.</p>
+        <p><b>Onde o professor e as fontes divergem.</b> As perguntas seguem a aula e avisam a diferença na explicação.</p>
+        <ul>
+          <li>Ele fala em certificação. O termo oficial no CMMI e no MPS.BR é avaliação (appraisal).</li>
+          <li>Ele disse que GPR e REQ evoluem no nível E. Pelo guia de 2024, evoluem no D.</li>
+          <li>No CP-A ele citou os itens 1 a 7 mais o 9. O guia exige 1 a 8 mais o 9.</li>
+          <li>Para 25022, 25023 e 25024 ele diz qualidade externa, interna e em uso. A ISO usa em uso, produto e dados.</li>
+          <li>A 25012 oficial tem três grupos de características. A aula usa dois (inerentes e dependentes do sistema).</li>
+          <li>A lista de 9 características de produto e 5 de uso da 25010 é a da aula. A revisão de 2023 renomeou algumas.</li>
+        </ul>
+        <p>O desempenho fica no localStorage deste navegador. Outra pessoa que abrir o link começa do zero.</p>
+      </footer>
+    </div>
+    <script>
+      // Banco de perguntas preenchido pelos arquivos js/q-*.js
+      const BANK = []
+      function addQ(topic, list) {
+        list.forEach((q, i) => BANK.push({ id: topic + i, topic, q }))
+      }
+    </script>
+    <script src="js/q-qualidade.js"></script>
+    <script src="js/q-normas.js"></script>
+    <script src="js/q-mpsbr.js"></script>
+    <script src="js/q-cmmi.js"></script>
+    <script src="js/q-cenarios.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
