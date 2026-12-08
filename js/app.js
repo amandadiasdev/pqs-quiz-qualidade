@@ -168,18 +168,29 @@ function showMC(item) {
     b.onclick = () => {
       const pick = opts[b.dataset.k]
       const ok = pick === right
+      const tag = (x, cls, text) => {
+        x.classList.add(cls)
+        x.insertAdjacentHTML("beforeend", '<span class="mk">' + text + "</span>")
+      }
+      let rightKey = 0
       buttons.forEach((x) => {
         x.disabled = true
-        if (opts[x.dataset.k] === right) x.classList.add("right")
+        if (opts[x.dataset.k] === right) {
+          rightKey = x.dataset.k
+          tag(x, "right", "Certa")
+        }
       })
-      if (!ok) b.classList.add("wrong")
+      if (!ok) tag(b, "wrong", "Sua escolha")
       record(item.id, ok ? "c" : "w")
       mark(ok ? "c" : "w")
       round.done++
       if (ok) round.score++
       $("#sc").textContent = "Acertos " + round.score + " de " + round.done
-      $("#fb").innerHTML =
-        '<div class="fbgrid"><div class="' + (ok ? "ans" : "check") + '"><b>' + (ok ? "Certo." : "Errado.") + "</b> Resposta certa: " + esc(right) + '</div><div class="why"><b>Dica:</b> ' + esc(exp) + "</div></div>" + nextBtn()
+      const letter = (k) => "ABCD"[k]
+      const verdict = ok
+        ? '<div class="verdict ok"><strong>✔ Você acertou</strong><span>A letra ' + letter(rightKey) + " é a certa.</span></div>"
+        : '<div class="verdict no"><strong>✘ Você errou</strong><span>Você marcou ' + letter(b.dataset.k) + ". A certa é " + letter(rightKey) + ".</span></div>"
+      $("#fb").innerHTML = '<div class="fbgrid">' + verdict + '<div class="fbwhy"><span class="lbl">Por quê</span><p>' + esc(exp) + "</p></div></div>" + nextBtn()
       bindNext()
     }
   })
@@ -192,7 +203,7 @@ function showDesc(item) {
   $("#see").onclick = () => {
     $("#see").disabled = true
     $("#fb").innerHTML =
-      '<div class="fbgrid"><div class="ans"><b>Resposta certa:</b> ' + esc(model) + '</div><div class="why"><b>Dica:</b> não esqueça ' + pts.map((p) => esc(p.charAt(0).toLowerCase() + p.slice(1))).join(", ") + ".</div></div>" +
+      '<div class="fbgrid"><div class="fbwhy"><span class="lbl">Resposta certa</span><p>' + esc(model) + '</p></div><div class="fbwhy"><span class="lbl">Dica</span><p>Não esqueça ' + pts.map((p) => esc(p.charAt(0).toLowerCase() + p.slice(1))).join(", ") + ".</p></div></div>" +
       '<p><b>Como você foi?</b></p><div class="row"><button class="btn leaf" data-r="c">Acertei</button><button class="btn" data-r="p">Parcial</button><button class="btn coral" data-r="w">Errei</button></div>'
     $("#fb").querySelectorAll("[data-r]").forEach((b) => {
       b.onclick = () => {
