@@ -8,12 +8,13 @@ const TOPICS = [
   ["dif", "Difíceis"]
 ]
 const KINDS = [["mc", "Marcar"], ["desc", "Descrever"], ["all", "Ambos"]]
-const SIZES = [["10", "10"], ["20", "20"], ["50", "50"], ["0", "Todas"]]
-const KEY = "pqs-quiz-v1"
+const SIZES = [["5", "5 questões"], ["10", "10 questões"]]
+const KEY = "pqs-quiz-v2"
+const HIST = "pqs-quiz-rodadas-v2"
 const topicName = Object.fromEntries(TOPICS)
 const $ = (s) => document.querySelector(s)
 
-const state = { topics: new Set(TOPICS.map((t) => t[0])), kind: "mc", size: "20" }
+const state = { topics: new Set(), kind: null, size: null }
 let round = null
 
 function loadStats() {
@@ -33,6 +34,28 @@ function record(id, result) {
   r.last = Date.now()
   s[id] = r
   saveStats(s)
+}
+// Histórico de rodadas. Guarda o número da rodada atual e, para cada pergunta, a última rodada em que ela apareceu.
+function loadHist() {
+  try {
+    return JSON.parse(localStorage.getItem(HIST)) || { n: 0, seen: {}, last: [] }
+  } catch (e) {
+    return { n: 0, seen: {}, last: [] }
+  }
+}
+// Tira as perguntas da rodada anterior e põe primeiro as nunca vistas, depois as vistas há mais tempo.
+function spaced(pool) {
+  const h = loadHist()
+  const prev = new Set(h.last)
+  const ago = (it) => (it.id in h.seen ? h.seen[it.id] : -1)
+  return shuffle(pool.filter((it) => !prev.has(it.id))).sort((a, b) => ago(a) - ago(b))
+}
+function markRound(list) {
+  const h = loadHist()
+  h.n++
+  list.forEach((it) => (h.seen[it.id] = h.n))
+  h.last = list.map((it) => it.id)
+  localStorage.setItem(HIST, JSON.stringify(h))
 }
 function errRate(r) {
   const n = r.c + r.w + (r.p || 0)
@@ -75,30 +98,44 @@ function filtered() {
     return true
   })
 }
+function missing() {
+  const m = []
+  if (!state.topics.size) m.push("os assuntos")
+  if (!state.kind) m.push("o tipo")
+  if (!state.size) m.push("a quantidade")
+  return m
+}
 function updatePool() {
+  const m = missing()
+  $("#start").disabled = m.length > 0
+  $("#review").disabled = m.length > 0
+  if (m.length) {
+    $("#pool").textContent = "Falta escolher " + m.join(", ").replace(/, ([^,]*)$/, " e $1") + "."
+    return
+  }
   const n = filtered().length
-  $("#pool").textContent = n + " perguntas disponíveis com esses filtros (o banco tem " + BANK.length + ")."
+  const free = n - spaced(filtered()).length
+  $("#pool").textContent = n + " perguntas com essa escolha." + (free ? " " + free + " ficam de fora desta rodada porque caíram na rodada anterior." : "")
 }
 
 function startRound(review) {
-  let pool = filtered()
+  if (missing().length) return
+  let pool = spaced(filtered())
   if (review) {
     const s = loadStats()
     pool = pool.filter((it) => s[it.id] && errRate(s[it.id]) > 0)
     pool.sort((a, b) => errRate(s[b.id]) - errRate(s[a.id]) || s[b.id].w - s[a.id].w)
     if (!pool.length) {
-      alert("Ainda não há erros registrados nesses assuntos. Faça uma rodada normal primeiro.")
+      alert("Não há perguntas erradas nesses assuntos fora da rodada anterior. Faça uma rodada normal.")
       return
     }
-  } else {
-    pool = shuffle(pool)
   }
-  const size = Number(state.size)
-  if (size) pool = pool.slice(0, size)
+  pool = pool.slice(0, Math.min(10, Number(state.size)))
   if (!pool.length) {
-    alert("Escolha pelo menos um assunto.")
+    alert("Todas as perguntas dessa escolha caíram na rodada anterior. Escolha outro assunto ou outro tipo.")
     return
   }
+  markRound(pool)
   round = { list: pool, i: 0, score: 0, done: 0 }
   $("#setup").hidden = true
   $("#quiz").hidden = false
@@ -200,6 +237,7 @@ function finish() {
 function backToSetup() {
   $("#quiz").hidden = true
   $("#setup").hidden = false
+  updatePool()
   $("#setup").scrollIntoView({ behavior: "smooth" })
 }
 
@@ -245,6 +283,8 @@ function renderStats() {
     $("#reset").onclick = () => {
       if (confirm("Apagar todo o desempenho salvo neste navegador?")) {
         localStorage.removeItem(KEY)
+        localStorage.removeItem(HIST)
+        updatePool()
         renderStats()
       }
     }
