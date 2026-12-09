@@ -1272,18 +1272,21 @@
     <script>
       // Banco de perguntas preenchido pelos arquivos js/q-*.js
       const BANK = []
+      // O id continua a contagem do assunto, para um segundo arquivo do mesmo assunto não repetir ids.
       function addQ(topic, list) {
-        list.forEach((q, i) => BANK.push({ id: topic + i, topic, q }))
+        const start = BANK.filter((it) => it.topic === topic).length
+        list.forEach((q, i) => BANK.push({ id: topic + (start + i), topic, q }))
       }
     </script>
-    <script src="js/q-qualidade.js?v=13"></script>
-    <script src="js/q-normas.js?v=13"></script>
-    <script src="js/q-mpsbr.js?v=13"></script>
-    <script src="js/q-cmmi.js?v=13"></script>
-    <script src="js/q-cenarios.js?v=13"></script>
-    <script src="js/q-dificeis.js?v=13"></script>
-    <script src="js/conteudo.js?v=13"></script>
-    <script src="js/app.js?v=13"></script>
-    <script src="js/siglas.js?v=13"></script>
+    <script src="js/q-qualidade.js?v=14"></script>
+    <script src="js/q-normas.js?v=14"></script>
+    <script src="js/q-mpsbr.js?v=14"></script>
+    <script src="js/q-cmmi.js?v=14"></script>
+    <script src="js/q-cenarios.js?v=14"></script>
+    <script src="js/q-dificeis.js?v=14"></script>
+    <script src="js/q-prova.js?v=14"></script>
+    <script src="js/conteudo.js?v=14"></script>
+    <script src="js/app.js?v=14"></script>
+    <script src="js/siglas.js?v=14"></script>
   </body>
 </html>
