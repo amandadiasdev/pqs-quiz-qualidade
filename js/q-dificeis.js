@@ -3,7 +3,8 @@
 (function () {
   const OPTS = ["Apenas I.", "Apenas II.", "Apenas III.", "Apenas I e II.", "Apenas I e III.", "Apenas II e III.", "I, II e III."]
   const judge = (intro, frases, certa, why, shift) => {
-    const wrong = OPTS.filter((o) => o !== certa)
+    // As erradas mais parecidas em tamanho com a certa, para o tamanho do texto não entregar a resposta.
+    const wrong = OPTS.filter((o) => o !== certa).sort((x, y) => Math.abs(x.length - certa.length) - Math.abs(y.length - certa.length)).slice(0, 4)
     const s = shift % wrong.length
     const picked = wrong.slice(s).concat(wrong.slice(0, s)).slice(0, 3)
     const text = intro + "\nI. " + frases[0] + "\nII. " + frases[1] + "\nIII. " + frases[2] + "\nQuais estão corretas?"
