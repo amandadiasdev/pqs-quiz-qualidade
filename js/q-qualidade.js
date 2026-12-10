@@ -114,7 +114,7 @@ addQ("qual", [
     ["Porque a manutenção é sempre mais simples que o desenvolvimento e por isso não desafia ninguém.",
      "Porque a manutenção não exige testes e acaba sendo vista como um trabalho de menor valor.",
      "Porque o cliente nunca paga pela manutenção, então ela não aparece no salário da equipe."],
-    "Porque precisam entender código antigo de outras pessoas, em outros estilos e muitas vezes sem documentação Porque precisam entender código antigo, escrito por outras pessoas, com outros estilos e muitas vezes sem documentação. Ele chama a manutenção de atividade malquista ou ingrata, típica de sistemas legados."],
+    "Ele chama a manutenção de atividade malquista ou ingrata, típica de sistemas legados."],
   ["Quem deveria fazer a manutenção, segundo o professor?",
     "Os desenvolvedores mais experientes.",
     ["Os estagiários, para aprenderem o sistema.",
