@@ -142,6 +142,14 @@
         margin: 0 6px 8px 0;
         background: var(--card);
       }
+      .t-prova {
+        --c: var(--ink);
+        --cb: var(--sun-bg);
+      }
+      .pick .tile.t-prova {
+        grid-column: 1 / -1;
+        min-height: 0;
+      }
       .t-qual {
         --c: var(--sky);
         --cb: var(--sky-bg);
@@ -1273,20 +1281,21 @@
       // Banco de perguntas preenchido pelos arquivos js/q-*.js
       const BANK = []
       // O id continua a contagem do assunto, para um segundo arquivo do mesmo assunto não repetir ids.
-      function addQ(topic, list) {
+      // area (opcional) diz de que assunto do conteúdo a pergunta é, para o botão "Rever no conteúdo".
+      function addQ(topic, list, area) {
         const start = BANK.filter((it) => it.topic === topic).length
-        list.forEach((q, i) => BANK.push({ id: topic + (start + i), topic, q }))
+        list.forEach((q, i) => BANK.push({ id: topic + (start + i), topic, q, area }))
       }
     </script>
-    <script src="js/q-qualidade.js?v=14"></script>
-    <script src="js/q-normas.js?v=14"></script>
-    <script src="js/q-mpsbr.js?v=14"></script>
-    <script src="js/q-cmmi.js?v=14"></script>
-    <script src="js/q-cenarios.js?v=14"></script>
-    <script src="js/q-dificeis.js?v=14"></script>
-    <script src="js/q-prova.js?v=14"></script>
-    <script src="js/conteudo.js?v=14"></script>
-    <script src="js/app.js?v=14"></script>
-    <script src="js/siglas.js?v=14"></script>
+    <script src="js/q-qualidade.js?v=15"></script>
+    <script src="js/q-normas.js?v=15"></script>
+    <script src="js/q-mpsbr.js?v=15"></script>
+    <script src="js/q-cmmi.js?v=15"></script>
+    <script src="js/q-cenarios.js?v=15"></script>
+    <script src="js/q-dificeis.js?v=15"></script>
+    <script src="js/q-prova.js?v=15"></script>
+    <script src="js/conteudo.js?v=15"></script>
+    <script src="js/app.js?v=15"></script>
+    <script src="js/siglas.js?v=15"></script>
   </body>
 </html>
