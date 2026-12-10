@@ -44,12 +44,20 @@ function loadHist() {
     return { n: 0, seen: {}, last: [] }
   }
 }
-// Tira as perguntas da rodada anterior e põe primeiro as nunca vistas, depois as vistas há mais tempo.
-function spaced(pool) {
+// Rodada normal: só perguntas que ainda não caíram. Quando todas da escolha já caíram, começa um ciclo novo
+// com elas, sem as da rodada anterior. Revisão: tira só a rodada anterior e põe as vistas há mais tempo primeiro.
+function spaced(pool, review) {
   const h = loadHist()
   const prev = new Set(h.last)
-  const ago = (it) => (it.id in h.seen ? h.seen[it.id] : -1)
-  return shuffle(pool.filter((it) => !prev.has(it.id))).sort((a, b) => ago(a) - ago(b))
+  if (review) {
+    const ago = (it) => (it.id in h.seen ? h.seen[it.id] : -1)
+    return shuffle(pool.filter((it) => !prev.has(it.id))).sort((a, b) => ago(a) - ago(b))
+  }
+  const fresh = pool.filter((it) => !(it.id in h.seen))
+  if (fresh.length) return shuffle(fresh)
+  pool.forEach((it) => delete h.seen[it.id])
+  localStorage.setItem(HIST, JSON.stringify(h))
+  return shuffle(pool.filter((it) => !prev.has(it.id)))
 }
 function markRound(list) {
   const h = loadHist()
@@ -116,7 +124,7 @@ function updatePool() {
 
 function startRound(review) {
   if (missing().length) return
-  let pool = spaced(filtered())
+  let pool = spaced(filtered(), review)
   if (review) {
     const s = loadStats()
     pool = pool.filter((it) => s[it.id] && errRate(s[it.id]) > 0)
