@@ -150,5 +150,7 @@
       "Apenas I e II.",
       "Inspeções e testes se complementam."],
   ]
-  addQ("dif", items.map((it, i) => judge(it[0], it[1], it[2], it[3], i)))
+  // Cada questão entra no conteúdo do assunto dela.
+  const topic = ["cmmi", "cmmi", "cmmi", "cmmi", "cmmi", "cmmi", "cmmi", "cmmi", "mps", "mps", "mps", "mps", "mps", "mps", "mps", "norm", "norm", "norm", "norm", "norm", "qual", "qual", "qual"]
+  items.forEach((it, i) => addQ(topic[i], [judge(it[0], it[1], it[2], it[3], i)]))
 })()

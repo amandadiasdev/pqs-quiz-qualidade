@@ -1,6 +1,6 @@
 // Perguntas de cenário que misturam as aulas de qualidade, SQuaRE, MPS.BR e CMMI, escritas a partir das transcrições.
 // Formato de cada item. Marcar = [enunciado, certa, [erradas], explicação]. Descrever = [enunciado, resposta-modelo, [pontos que valem nota]].
-addQ("cen", [
+const CEN = [
   ["Uma software house de Bagé tem planos de projeto, gerencia requisitos e capacita a equipe conforme a necessidade. Ela ainda não controla versões nem mede nada. Qual nível do MPS.BR ela pode buscar primeiro?",
     "G (parcialmente gerenciado).",
     ["F (gerenciado).",
@@ -136,4 +136,7 @@ addQ("cen", [
   ["Uma empresa no nível 2 do CMMI quer chegar ao nível 4. Explique o que ela precisa acrescentar em cada passo, segundo a aula.",
     "Para o nível 3, ela precisa usar padrões organizacionais com adaptação a cada projeto, e os projetos passam a usar e contribuir para os ativos da organização, com foco também nos objetivos da organização. Para o nível 4, ela passa a usar técnicas estatísticas e quantitativas para entender a variação e prever o desempenho. Em cada passo, todas as práticas anteriores continuam valendo.",
     ["Nível 3 com padrões e ativos organizacionais", "Nível 4 com técnicas estatísticas", "Diz que os níveis são cumulativos", "Ordem correta dos passos"]],
-])
+]
+// Cada cenário entra no conteúdo do assunto principal dele.
+const CEN_TOPIC = ["mps", "mps", "mps", "mps", "mps", "mps", "cmmi", "cmmi", "cmmi", "cmmi", "cmmi", "cmmi", "norm", "norm", "norm", "norm", "norm", "qual", "qual", "mps", "cmmi", "norm", "mps", "cmmi"]
+CEN.forEach((q, i) => addQ(CEN_TOPIC[i], [q]))

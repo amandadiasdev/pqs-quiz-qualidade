@@ -5,8 +5,6 @@ const TOPICS = [
   ["norm", "Organismos Normativos & Normas de Qualidade ISO/IEC 25000 (SQuaRE)", "ISO, IEC e família 25000"],
   ["mps", "Modelo MPS.BR (Melhoria de Processo do Software Brasileiro)", "Níveis G a A e capacidade"],
   ["cmmi", "CMMI (Capability Maturity Model Integration)", "Níveis 1 a 5 e áreas de prática"],
-  ["cen", "Cenários", "Casos práticos com tudo junto"],
-  ["dif", "Difíceis", "Julgar afirmações I, II e III"]
 ]
 const KINDS = [["mc", "Marcar", "4 alternativas"], ["desc", "Descrever", "Resposta escrita"], ["all", "Ambos", "Os dois tipos"]]
 const SIZES = [["5", "5", "questões"], ["10", "10", "questões"], ["20", "20", "questões"]]
@@ -334,7 +332,7 @@ function renderDes() {
   // Primeiro os assuntos fracos já treinados, do pior para o melhor, depois os nunca treinados.
   const weak = TOPICS.filter(([k]) => t[k].n && t[k].pct < 80).sort(([a], [b]) => t[a].pct - t[b].pct)
   const order = weak.concat(TOPICS.filter(([k]) => !t[k].n))
-  const todo = (order.length ? "" : '<p class="muted">Tudo acima de 80%. Faça rodadas de Difíceis e Cenários.</p>') + order.slice(0, 4).map(([k, label]) => {
+  const todo = (order.length ? "" : '<p class="muted">Tudo acima de 80%. Faça uma rodada com todos os conteúdos.</p>') + order.slice(0, 4).map(([k, label]) => {
     const why = t[k].n ? t[k].pct + "% de acerto" : "Ainda sem respostas"
     const study = CONTENT.some((c) => c.k === k) ? '<a class="btn alt" href="#conteudo/' + k + '/0">Estudar</a>' : ""
     return '<div class="tr t-' + k + '"><div><b>' + label + '</b><p>' + why + '</p></div><div class="acts">' + study + '<button class="btn" data-train="' + k + '">Treinar 10</button></div></div>'
