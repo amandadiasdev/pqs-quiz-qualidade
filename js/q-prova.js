@@ -144,7 +144,28 @@ addQ("mps", [
     "Capacitação garante pessoas preparadas. Desde o guia de 2024 ela está no nível G."],
   ["Diferencie nível de maturidade e capacidade de processo no MPS.BR.",
     "Maturidade é da empresa e vai de G (mais baixo) a A (mais alto). Capacidade é do processo: mostra quanto ele atinge seus objetivos e quanto está institucionalizado, e cresce com os resultados 1 a 9.",
-    ["Maturidade é da empresa", "Níveis de G a A", "Capacidade é do processo", "Objetivos atingidos e institucionalização"]]
+    ["Maturidade é da empresa", "Níveis de G a A", "Capacidade é do processo", "Objetivos atingidos e institucionalização"]],
+  ["Uma empresa de Alegrete planeja e monitora seus projetos, gerencia os requisitos e treina a equipe. Medição, aquisição e gerência de configuração ainda não existem. Em que nível de maturidade do MPS.BR ela está? Justifique.",
+    "Nível G, parcialmente gerenciado. Ela tem os três processos do G: gerência de projetos, engenharia de requisitos e capacitação. Ela não chega ao F, porque o F exige todos os processos suportados de forma inicial, e medição, aquisição e gerência de configuração faltam.",
+    ["Nível G", "Tem gerência de projetos, requisitos e capacitação", "O F exige todos os processos de forma inicial", "Cita os processos que faltam"]],
+  ["Uma empresa de Uruguaiana tem todos os processos do MPS.BR funcionando de forma inicial. Depois, fez evoluir a capacitação, a gerência organizacional e a gerência de processos. Os cinco processos de projeto ainda não evoluíram. Em que nível de maturidade ela está? Justifique.",
+    "Nível E, parcialmente definido. Ela cumpre o F, com todos os processos de forma inicial, e evoluiu os três processos que o E pede. Ela não chega ao D, porque o D exige a evolução dos cinco processos de projeto.",
+    ["Nível E", "Cumpre o F", "Evoluiu capacitação, gerência organizacional e gerência de processos", "Não chega ao D porque os 5 de projeto não evoluíram"]],
+  ["Uma empresa de Pelotas está no nível E e agora fez evoluir os cinco processos de projeto. Gerência organizacional, medição e aquisição continuam como estavam. Em que nível de maturidade ela está? Justifique.",
+    "Nível D, definido. Os resultados são cumulativos, então ela cumpre tudo de G a E, e evoluiu os cinco processos de projeto, que o D pede. Ela não chega ao C, porque o C exige a evolução de gerência organizacional, medição e aquisição.",
+    ["Nível D", "Resultados cumulativos de G a E", "Evoluiu os 5 processos de projeto", "Não chega ao C e diz o motivo"]],
+  ["Uma empresa de Santa Maria cumpre tudo até o nível D e fez evoluir a gerência organizacional, a medição e a aquisição. Ela ainda não usa técnicas estatísticas. Em que nível de maturidade ela está? Justifique.",
+    "Nível C, totalmente definido. Ela cumpre G a D e evoluiu os três processos que o C pede. Ela não chega ao B, porque o B exige técnicas estatísticas para prever se os objetivos serão alcançados (resultado 8 da capacidade).",
+    ["Nível C", "Cumpre G a D", "Evoluiu gerência organizacional, medição e aquisição", "O B exige estatística para prever objetivos"]],
+  ["Uma empresa de Porto Alegre cumpre tudo até o nível C e usa técnicas estatísticas para prever se os projetos vão atingir os objetivos de qualidade e desempenho. Ela ainda não usa a estatística para escolher melhorias. Em que nível de maturidade ela está? Justifique.",
+    "Nível B, gerenciado quantitativamente. Ela cumpre G a C e tem o resultado 8 da capacidade, com estatística para prever objetivos. Ela não chega ao A, porque o A exige escolher e implementar melhorias com base na análise estatística (resultado 9).",
+    ["Nível B", "Cumpre G a C", "Resultado 8: estatística para prever", "O A exige melhorias escolhidas pela estatística"]],
+  ["Uma empresa de São Gabriel cumpre tudo até o nível B. Ela propõe melhorias, escolhe as melhores pela análise estatística dos efeitos esperados e as implementa. Em que nível de maturidade ela está? Justifique.",
+    "Nível A, em otimização, o mais alto do MPS.BR. Ela cumpre G a B e tem o resultado 9 da capacidade, com melhorias escolhidas e implementadas pela análise estatística.",
+    ["Nível A", "Cumpre G a B", "Resultado 9: melhorias escolhidas pela estatística", "É o nível mais alto"]],
+  ["Uma empresa de Caçapava do Sul diz estar no nível E. Ela planeja os projetos, gerencia requisitos e evoluiu a capacitação, a gerência organizacional e a gerência de processos. Mas medição e aquisição ainda não existem nela. O nível E se confirma? Justifique.",
+    "Não. Ela fica no nível G. Os resultados são cumulativos, e o F exige todos os processos suportados de forma inicial. Sem medição e aquisição ela não cumpre o F e, por isso, também não pode estar no E.",
+    ["Não se confirma", "Fica no G", "Resultados cumulativos", "Sem medição e aquisição não cumpre o F"]]
 ])
 
 addQ("cmmi", [
