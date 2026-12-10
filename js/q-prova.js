@@ -1,8 +1,6 @@
 // Perguntas no estilo da prova de 11/12: ISO pelo número, SQuaRE, MPS.BR na prática (nível pela descrição), CMMI e introdução à qualidade.
-// Tudo entra no assunto "Estilo da prova". O terceiro argumento diz a seção do conteúdo para revisar. Marcar = [enunciado, certa, [erradas], explicação]. Descrever = [enunciado, resposta-modelo, [pontos que valem nota]].
-addQ("prova", [
-  // norm
-
+// Cada bloco entra no assunto dele. Marcar = [enunciado, certa, [erradas], explicação]. Descrever = [enunciado, resposta-modelo, [pontos que valem nota]].
+addQ("norm", [
   ["A prova cita a ISO/IEC 25010. Explique o que é essa norma e cite as características que ela avalia.",
     "É a norma da família SQuaRE com o modelo de qualidade do produto e em uso, na versão de 2023 citada na aula. O produto tem 9 características: funcionalidade, desempenho e eficiência, compatibilidade, usabilidade, confiabilidade, proteção e segurança, manutenibilidade, portabilidade e sustentabilidade. A qualidade em uso tem 5: eficácia, eficiência, satisfação, prevenção de riscos e cobertura de contexto.",
     ["Modelo de qualidade do produto e em uso", "Faz parte da família SQuaRE (ISO/IEC 25000)", "As 9 características de produto", "As 5 características de uso"]],
@@ -84,11 +82,9 @@ addQ("prova", [
   ["O que significa a sigla SQuaRE e como o número da norma indica o assunto dela?",
     "Software product Quality Requirements and Evaluation, ou requisitos e avaliação da qualidade do produto de software. A dezena do número indica a divisão: 2501x é modelo, 2502x é medida, 2503x é requisito e 2504x é avaliação.",
     ["Nome completo da sigla", "Avalia o produto", "Dezena 1 modelo, 2 medida, 3 requisito, 4 avaliação"]]
-], "norm")
+])
 
-addQ("prova", [
-  // mps
-
+addQ("mps", [
   ["Uma empresa planeja e acompanha seus projetos, gerencia os requisitos e treina a equipe. Os outros processos ainda não existem. Qual é o nível de maturidade do MPS.BR dela?",
     "G, parcialmente gerenciado.",
     ["F, gerenciado.",
@@ -149,11 +145,9 @@ addQ("prova", [
   ["Diferencie nível de maturidade e capacidade de processo no MPS.BR.",
     "Maturidade é da empresa e vai de G (mais baixo) a A (mais alto). Capacidade é do processo: mostra quanto ele atinge seus objetivos e quanto está institucionalizado, e cresce com os resultados 1 a 9.",
     ["Maturidade é da empresa", "Níveis de G a A", "Capacidade é do processo", "Objetivos atingidos e institucionalização"]]
-], "mps")
+])
 
-addQ("prova", [
-  // cmmi
-
+addQ("cmmi", [
   ["Uma empresa usa estatística para entender a variação dos seus processos e prever resultados, mas ainda não a usa para melhorar sempre. Em que nível do CMMI ela está?",
     "4, quantitativamente gerenciado.",
     ["5, em otimização.",
@@ -193,11 +187,9 @@ addQ("prova", [
   ["Explique os 5 níveis de maturidade do CMMI.",
     "1 Inicial: práticas incompletas, problemas começam a ser tratados. 2 Gerenciado: conjunto simples e completo que monitora o projeto. 3 Definido: padrões da organização adaptados aos projetos. 4 Quantitativamente gerenciado: estatística para entender a variação e prever. 5 Em otimização: estatística para melhorar sempre. Cada nível exige as práticas dos anteriores.",
     ["Os 5 nomes na ordem", "O que muda em cada nível", "4 e 5 usam estatística (prever e otimizar)", "Cada nível inclui os anteriores"]]
-], "cmmi")
+])
 
-addQ("prova", [
-  // qual
-
+addQ("qual", [
   ["Uma equipe define que toda classe Java começa com um comentário de cabeçalho. Que tipo de padrão é esse?",
     "Padrão de produto.",
     ["Padrão de processo.",
@@ -249,4 +241,4 @@ addQ("prova", [
   ["Cite os 9 fatores de qualidade vistos na aula.",
     "Requisitos, prazos e custos, usabilidade, manutenibilidade, reusabilidade, documentação, inspeções e testes, processo de desenvolvimento e padrões.",
     ["Antes: requisitos, prazos e custos", "Uso: usabilidade", "Depois: manutenibilidade, reusabilidade, documentação", "Controle: inspeções e testes, processo, padrões"]]
-], "qual")
+])

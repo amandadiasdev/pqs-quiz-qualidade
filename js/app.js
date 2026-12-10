@@ -1,7 +1,6 @@
 // Lógica do quiz de PQS. Monta rodadas, corrige respostas e guarda o desempenho no localStorage.
 // Cada opção é [chave, nome, descrição curta].
 const TOPICS = [
-  ["prova", "Estilo da prova", "ISO pelo número, SQuaRE, nível MPS.BR pela descrição, CMMI e introdução"],
   ["qual", "Qualidade", "Fatores, manutenção e padrões"],
   ["norm", "Normas e SQuaRE", "Organismos e ISO/IEC 25000"],
   ["mps", "MPS.BR", "Níveis G a A e capacidade"],
@@ -241,7 +240,7 @@ const DF = {}
 SECS.forEach((x) => new Set([...x.body, ...x.head]).forEach((w) => (DF[w] = (DF[w] || 0) + 1)))
 function findSection(item) {
   const q = words(item.q.flat().join(" "))
-  const own = SECS.filter((x) => x.k === (item.area || item.topic))
+  const own = SECS.filter((x) => x.k === item.topic)
   const list = own.length ? own : SECS
   let best = { x: list[0], n: -1 }
   list.forEach((x) => {
