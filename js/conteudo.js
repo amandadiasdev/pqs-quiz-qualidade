@@ -20,7 +20,7 @@ const ladder = (steps) =>
 const CONTENT = [
   {
     k: "qual",
-    name: "Qualidade",
+    name: "Introdução à Qualidade de Software",
     secs: [
       ["O que é qualidade", "Resumo",
         box("Pressman", "<p>Gestão de qualidade efetiva aplicada para criar um produto útil, com valor mensurável para quem produz e para quem usa.</p>", "sky") +
@@ -72,7 +72,7 @@ const CONTENT = [
   },
   {
     k: "norm",
-    name: "Normas e SQuaRE",
+    name: "Organismos Normativos & Normas de Qualidade ISO/IEC 25000 (SQuaRE)",
     secs: [
       ["Organismos normativos", "Visual",
         table(["Organismo", "O que lembrar"], [
@@ -128,7 +128,7 @@ const CONTENT = [
   },
   {
     k: "mps",
-    name: "MPS.BR",
+    name: "Modelo MPS.BR (Melhoria de Processo do Software Brasileiro)",
     secs: [
       ["O que é o MPS.BR", "Resumo",
         chips(["Inspirado no CMMI", "Criado em 2003", "Versão de julho de 2024", "Softex, governo e universidades"], "grape") +
@@ -171,7 +171,7 @@ const CONTENT = [
   },
   {
     k: "cmmi",
-    name: "CMMI",
+    name: "CMMI (Capability Maturity Model Integration)",
     secs: [
       ["O que é o CMMI", "Resumo",
         chips(["Capability Maturity Model Integration", "Versão 3.0", "Guia de referência rápida gratuito", "Material completo pago"], "coral") +

@@ -1,10 +1,10 @@
 // Lógica do quiz de PQS. Monta rodadas, corrige respostas e guarda o desempenho no localStorage.
 // Cada opção é [chave, nome, descrição curta].
 const TOPICS = [
-  ["qual", "Qualidade", "Fatores, manutenção e padrões"],
-  ["norm", "Normas e SQuaRE", "Organismos e ISO/IEC 25000"],
-  ["mps", "MPS.BR", "Níveis G a A e capacidade"],
-  ["cmmi", "CMMI", "Níveis 1 a 5 e áreas de prática"],
+  ["qual", "Introdução à Qualidade de Software", "Fatores, manutenção e padrões"],
+  ["norm", "Organismos Normativos & Normas de Qualidade ISO/IEC 25000 (SQuaRE)", "ISO, IEC e família 25000"],
+  ["mps", "Modelo MPS.BR (Melhoria de Processo do Software Brasileiro)", "Níveis G a A e capacidade"],
+  ["cmmi", "CMMI (Capability Maturity Model Integration)", "Níveis 1 a 5 e áreas de prática"],
   ["cen", "Cenários", "Casos práticos com tudo junto"],
   ["dif", "Difíceis", "Julgar afirmações I, II e III"]
 ]
