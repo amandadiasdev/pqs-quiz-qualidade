@@ -35,10 +35,10 @@
     ["O que é o CMMI e por que uma empresa buscaria uma avaliação nesse modelo?",
       "CMMI (Capability Maturity Model Integration, modelo integrado de maturidade e capacidade) mede o nível de maturidade e evolução de uma organização com base em boas práticas globais comprovadas. A versão atual é a 3.0, e ele integra padrões como ISO, NIST e DevSecOps. A empresa busca o CMMI para atuar no mercado internacional e mostrar que aplica seus processos de verdade e obtém resultados, além das regras escritas no papel.",
       ["Diz que mede a maturidade da organização", "Cita boas práticas globais", "Cita o mercado internacional", "Diz que mostra processos aplicados de verdade"]],
-    ["Quais são as 4 categorias do CMMI e do que trata cada uma?",
+    ["Explique do que trata cada categoria do CMMI (Doing, Managing, Enabling e Improving).",
       "Doing (executar) produz e entrega o produto ou serviço ao cliente. Managing (gerenciar) mantém o trabalho sob controle, com prazos, orçamentos e riscos. Enabling (habilitar) dá apoio técnico e infraestrutura para as pessoas trabalharem com segurança e organização. Improving (melhorar) cuida da governança e da evolução contínua da empresa. Todas as categorias são cobertas desde o nível 1.",
       ["Explica Doing", "Explica Managing", "Explica Enabling", "Explica Improving"]],
-    ["Quais três pontos os avaliadores medem numa avaliação CMMI? Explique cada um.",
+    ["Explique cada critério que o avaliador usa para classificar uma empresa no CMMI.",
       "Aplicação real, porque os processos precisam entregar de verdade a intenção e o valor de cada prática. Escopo padronizado, porque a empresa cumpre um conjunto fixo e predefinido de áreas de prática. Nível de exigência, porque cada prática precisa atingir a profundidade pedida no nível desejado, junto com as práticas dos níveis anteriores.",
       ["Explica aplicação real", "Explica escopo padronizado", "Explica nível de exigência", "Liga a exigência aos níveis anteriores"]],
     ["O que são os domínios do CMMI e o que é o núcleo? Cite três domínios.",
@@ -62,5 +62,75 @@
     ["Uma empresa de software para companhias aéreas cumpre tudo até o nível 4. Ela analisa estatisticamente o efeito esperado de cada melhoria proposta, implanta as melhores e continua medindo para melhorar de novo. Em que nível de maturidade do CMMI ela está? Justifique.",
       "Nível 5, em otimização. Usa técnicas estatísticas para otimizar o desempenho e segue melhorando os processos de forma contínua. Como os níveis são cumulativos, ela também cumpre as práticas dos níveis 1 a 4.",
       ["Diz nível 5, em otimização", "Cita estatística para otimizar", "Cita a melhoria contínua", "Diz que os níveis são cumulativos"]]
+  ])
+
+  // Versões de marcar dos mesmos temas. Só entram ângulos e empresas que ainda não tinham pergunta de marcar.
+  addQ("qual", [
+    ["Que técnica de estimativa citada na aula mede o tamanho do software pelas funções que ele oferece ao usuário?",
+      "Pontos de função.",
+      ["Pontos de caso de uso.", "Planning Poker.", "Técnica histórica."],
+      "Pontos de caso de uso medem pela quantidade e complexidade dos casos de uso. Planning Poker usa cartas. A técnica histórica usa projetos já concluídos."],
+    ["O app de um banco calcula tudo certo, mas muitos clientes idosos desistem do cadastro porque não entendem as telas. Que fator de qualidade da aula falhou?",
+      "Usabilidade.",
+      ["Requisitos.", "Reusabilidade.", "Manutenibilidade."],
+      "Usabilidade abrange aprender a usar, interagir e a satisfação. Quem não entende a tela julga o software ruim, mesmo que ele funcione."],
+    ["Uma empresa de software contábil anota o custo de cada atividade, o tempo médio e o número de pessoas de cada projeto. Que ganho a aula liga a esses registros?",
+      "Orçamentos e prazos mais precisos, e saber se a empresa está evoluindo.",
+      ["Dispensar os testes nos projetos novos, porque os dados já mostram os erros.",
+       "Ganhar o nível F do MPS.BR sem passar por nenhuma avaliação oficial.",
+       "Escolher a linguagem de programação mais rápida para cada projeto novo."],
+      "Os registros alimentam as estimativas e mostram a evolução. Ajudam mais quando o projeto novo se parece com os antigos."]
+  ])
+
+  addQ("mps", [
+    ["Qual destas características descreve o MPS.BR, e não o CMMI?",
+      "Alcance nacional, custo menor e 7 níveis, de G a A.",
+      ["Alcance internacional, custo alto e 5 níveis numerados.",
+       "Avalia o produto de software pelas normas da SQuaRE.",
+       "Foi criado pelo CMMI Institute para empresas grandes."],
+      "O MPS.BR foca em acessibilidade e custo-benefício para pequenas e médias empresas. Reconhecimento global, custo alto e 5 níveis são do CMMI."]
+  ])
+
+  addQ("cmmi", [
+    ["Numa transportadora, um grupo cuida dos prazos, do orçamento e dos riscos de cada projeto de software. Em que categoria do CMMI esse trabalho se encaixa?",
+      "Managing (gerenciar).",
+      ["Doing (executar).", "Enabling (habilitar).", "Improving (melhorar)."],
+      "Managing mantém o trabalho sob controle, com prazos, orçamentos e riscos."],
+    ["O time de infraestrutura de uma universidade mantém servidores, cópias de segurança e ferramentas para os desenvolvedores trabalharem com segurança. Em que categoria do CMMI isso se encaixa?",
+      "Enabling (habilitar).",
+      ["Managing (gerenciar).", "Doing (executar).", "Improving (melhorar)."],
+      "Enabling dá apoio técnico e infraestrutura para as pessoas trabalharem com segurança e organização."],
+    ["Uma empresa cumpre as práticas do nível 3 do CMMI, mas abandonou uma prática do nível 2. Que ponto medido pelo avaliador ela deixa de atender?",
+      "Nível de exigência.",
+      ["Aplicação real.", "Escopo padronizado.", "Domínio virtual."],
+      "O nível de exigência pede cada prática na profundidade do nível, junto com as práticas dos níveis anteriores."],
+    ["Uma empresa pediu avaliação CMMI só das áreas de prática que já cumpria e deixou as outras de fora. Que ponto medido pelo avaliador ela deixa de atender?",
+      "Escopo padronizado.",
+      ["Nível de exigência.", "Aplicação real.", "Capacidade de processo."],
+      "O escopo padronizado pede um conjunto fixo e predefinido de áreas de prática. A empresa não escolhe quais entram."],
+    ["Uma prefeitura terceiriza o desenvolvimento dos seus sistemas e precisa contratar e acompanhar as empresas contratadas. Que domínio do CMMI trata disso?",
+      "Fornecedores.",
+      ["Serviços.", "Desenvolvimento.", "Virtual."],
+      "O domínio Fornecedores trata de contratar e gerenciar quem fornece produtos e serviços."],
+    ["Numa agência de marketing digital, cada site é feito do jeito que o programador quer, sem plano de prazo, e as entregas dependem de poucas pessoas. Algumas práticas existem, mas incompletas. Em que nível do CMMI ela está?",
+      "Nível 1.",
+      ["Nível 2.", "Nível 3.", "Nível 4."],
+      "Nível 1 é o inicial. Práticas incompletas e nenhum acompanhamento de projeto marcam o nível 1. O nível 2 exige monitorar o progresso de cada projeto."],
+    ["Os gerentes de uma empresa de sistemas para clínicas veterinárias montam um cronograma para cada cliente e conferem os gastos numa reunião semanal. A empresa não tem processo comum, e cada equipe guarda os próprios modelos. Em que nível do CMMI ela está?",
+      "Nível 2.",
+      ["Nível 1.", "Nível 3.", "Nível 5."],
+      "Nível 2 é o gerenciado. Ela monitora cada projeto, então passou do nível 1. Falta o padrão da organização e os ativos reaproveitados do nível 3."],
+    ["Uma seguradora segue um processo padrão da empresa, adaptado a cada projeto, e mantém uma biblioteca de componentes que os projetos usam e ampliam. Ela ainda decide tudo pela experiência dos gerentes. Em que nível do CMMI ela está?",
+      "Nível 3.",
+      ["Nível 2.", "Nível 4.", "Nível 5."],
+      "Nível 3 é o definido. Padrão da organização adaptado e ativos usados e criados marcam o nível 3. Sem estatística, ela ainda não chega ao 4."],
+    ["Uma operadora de telefonia junta anos de dados de defeitos e, com gráficos de controle estatístico, avisa cedo quando um projeto vai estourar a meta de qualidade. A escolha das melhorias continua sendo por votação dos gerentes. Ela já cumpre o nível 3. Em que nível do CMMI ela está?",
+      "Nível 4.",
+      ["Nível 3.", "Nível 5.", "Nível 2."],
+      "Nível 4 é o quantitativamente gerenciado. Estatística para prever é o nível 4. Para o 5, ela teria de usar a estatística para otimizar e escolher as melhorias."],
+    ["Uma empresa de software para a bolsa de valores testa cada mudança de processo num projeto piloto, compara os números de antes e depois com análise estatística e espalha pela empresa só as que dão resultado. Ela já cumpre o nível 4. Em que nível do CMMI ela está?",
+      "Nível 5.",
+      ["Nível 4.", "Nível 3.", "Nível 2."],
+      "Nível 5 é o em otimização. Estatística para otimizar o desempenho, com melhoria contínua, é o nível 5."]
   ])
 })()
